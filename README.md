@@ -16,7 +16,7 @@ For coaches, clubs, scouts, and sponsors, SportSphere provides a centralized spa
 
 Want to see our vision in action? Check out our interactive website prototype to explore the proposed design, user experience, and core platform features.
 
-🔗 **[View SportSphere Interactive Prototype]([YOUR_PROTOTYPE_LINK_HERE](https://sportsphere-liard.vercel.app/))**
+🔗 **[View SportSphere Interactive Prototype](https://sportsphere-liard.vercel.app/))**
 
 ### Key Features
 - **Athlete Profiles:** Create detailed sports profiles showcasing achievements, statistics, skills, and videos.
