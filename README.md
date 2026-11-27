@@ -1,6 +1,4 @@
-```md
 
-<div align="center">
 
 # SportSphere
 
@@ -368,11 +366,11 @@ All platform capabilities described in this README should be understood in the c
 
 ---
 
-<div align="center">
+
 
 **SportSphere**
 
 *Connecting athletic talent with opportunity.*
 
-</div>
-```
+
+
