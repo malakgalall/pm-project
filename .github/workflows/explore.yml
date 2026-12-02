@@ -1,0 +1,18 @@
+name: Explore prototype labels (temporary)
+on:
+  push:
+    branches: [testing-and-reports]
+    paths: ['tests/explore/**', '.github/workflows/explore.yml']
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: tests } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: EXPLORE=1 npx playwright test --project=desktop-chrome --reporter=list --retries=0
+        env: { SPORTSPHERE_URL: 'https://sportsphere-liard.vercel.app/' }
