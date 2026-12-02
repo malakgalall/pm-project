@@ -37,34 +37,38 @@ async function demo(page, who) {
   await tryClick(page, btn(page, new RegExp(who)), who);
 }
 
+
 test('explore', async ({ page }) => {
   test.setTimeout(300000);
-  // signup variants
   await page.goto('/#/signup'); await page.waitForTimeout(800);
-  await tryClick(page, btn(page, /^Club/), 'club'); await dump(page, 'SIGNUP CLUB SELECTED');
-  await tryClick(page, btn(page, /^Athlete/), 'athlete');
-  await page.getByLabel('Date of birth').fill('2012-05-05').catch(()=>{}); await page.waitForTimeout(400);
-  await dump(page, 'SIGNUP ATHLETE UNDER 18');
-  // login invalid
+  const club = page.getByRole('button', { name: /^Club/ });
+  console.log('CLUB attrs before', await club.evaluate(e => e.outerHTML.slice(0, 300)));
+  await club.click(); await page.waitForTimeout(500);
+  console.log('CLUB attrs after', await club.evaluate(e => e.outerHTML.slice(0, 300)));
+  await dump(page, 'SIGNUP CLUB');
   await page.goto('/#/login'); await page.waitForTimeout(800);
   await page.getByLabel('Email address').fill('omar-at-example'); await page.getByLabel('Password').fill('abcdef1');
-  await tryClick(page, btn(page, /^Log in$/), 'login'); await dump(page, 'LOGIN INVALID');
-  // demo accounts
-  for (const who of ['Omar Hassan', 'Karim Adel', 'Smouha SC', 'Mona Ibrahim']) {
-    await demo(page, who); await dump(page, 'DEMO ' + who);
-  }
-  // scout discover flow
+  await page.getByRole('button', { name: /^Log in$/ }).click(); await page.waitForTimeout(500);
+  console.log('VALIDATION', await page.getByLabel('Email address').evaluate(e => e.validationMessage), 'URL', page.url());
+  await page.getByLabel('Email address').fill('new@example.com'); await page.getByLabel('Password').fill('abc');
+  await page.getByRole('button', { name: /^Log in$/ }).click(); await page.waitForTimeout(800);
+  await dump(page, 'LOGIN SHORT PASSWORD');
+  await page.getByLabel('Password').fill('abcdef1');
+  await page.getByRole('button', { name: /^Log in$/ }).click(); await page.waitForTimeout(800);
+  await dump(page, 'LOGIN VALID');
   await demo(page, 'Karim Adel');
-  await tryClick(page, page.getByText(/^Goalkeeper$/).first(), 'gk'); await dump(page, 'DISCOVER GK');
-  await tryClick(page, page.getByText(/clear all/i).first(), 'clear');
-  await tryClick(page, btn(page, /^Shortlist$/), 'shortlist'); await dump(page, 'DISCOVER AFTER SHORTLIST');
-  await tryClick(page, page.getByRole('link', { name: /view profile/i }).or(btn(page, /view profile/i)).first(), 'viewprofile');
-  await dump(page, 'PROFILE');
-  // athlete flows
-  await demo(page, 'Omar Hassan');
-  await tryClick(page, btn(page, /apply/i), 'apply'); await dump(page, 'OPP AFTER APPLY');
-  await page.reload(); await page.waitForTimeout(1000); await dump(page, 'OPP AFTER RELOAD');
-  for (const r of ['#/messages', '#/profile/edit', '#/shortlist', '#/opportunities/new', '#/admin']) {
-    await page.goto('/' + r); await page.waitForTimeout(800); await dump(page, 'ROUTE ' + r);
+  for (const r of ['#/discover', '#/athlete-profile', '#/scout-messages', '#/opportunities', '#/post-opportunity', '#/edit-profile']) {
+    await page.goto('/' + r); await page.waitForTimeout(900); await dump(page, 'KARIM ' + r);
   }
+  await page.goto('/#/discover'); await page.waitForTimeout(800);
+  await tryClick(page, page.getByRole('button', { name: /^Goalkeeper$/ }), 'gk btn'); await dump(page, 'DISCOVER GK');
+  await page.goto('/#/opportunities'); await page.waitForTimeout(800);
+  await tryClick(page, page.getByRole('button', { name: /apply/i }).first(), 'apply'); await dump(page, 'OPP APPLIED');
+  await page.goto('/#/admin'); await page.waitForTimeout(800);
+  await tryClick(page, page.getByRole('button', { name: /^Reports$/ }), 'reports'); await dump(page, 'ADMIN REPORTS');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/home'); await page.waitForTimeout(800); await dump(page, 'MOBILE HOME');
+  console.log('MOBILE overflow', await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
+  await page.goto('/#/discover'); await page.waitForTimeout(800);
+  console.log('MOBILE discover overflow', await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
 });
