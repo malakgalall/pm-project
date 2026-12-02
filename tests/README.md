@@ -28,19 +28,22 @@ SPORTSPHERE_URL=https://your-preview-url.vercel.app npm test
 
 ## What is covered
 
+40 tests, each run in desktop Chrome and a phone view (Pixel 7), plus Firefox on demand.
+
 | Group | Test cases automated |
 |---|---|
 | T-00 Landing | TC-00-01 to TC-00-04 |
-| T-01 Sign up / Log in | TC-01-02, TC-01-03, TC-01-08, TC-01-09 |
-| T-04 Discover / Shortlist | TC-04-03, TC-04-06, TC-04-07 |
-| T-05 Opportunities | TC-05-01, TC-05-03, TC-05-04, TC-05-05 |
-| T-09 Messaging | TC-09-03, TC-09-04 |
-| T-10 Admin | TC-10-02 |
-| T-11 Visibility | TC-11-02 |
-| T-12 Responsive | TC-12-01 |
+| T-01 Sign up / Log in | TC-01-01, TC-01-02, TC-01-03, TC-01-08, TC-01-09, TC-01-10 |
+| T-02 / T-11 Profile | TC-02-03, TC-11-01, TC-11-02 |
+| T-03 Athlete profile | TC-03-01, TC-03-02 |
+| T-04 Discover / Shortlist | TC-04-03, TC-04-05, TC-04-06, TC-04-07, TC-04-10, TC-04-13 |
+| T-05 Opportunities | TC-05-01, TC-05-03, TC-05-07, TC-05-09 |
+| T-09 Messaging | TC-09-03, TC-09-04, TC-09-08 |
+| T-10 Admin | TC-10-02, TC-10-05 |
+| T-12 Responsive | TC-12-01 (4 screens) |
 
-The other cases (usability, accessibility, visual layout) stay manual.
+Tests marked `knownDefect('BUG-xx')` check the documented behaviour and are expected to fail until that bug is fixed. CI stays green while the bug is reproduced, and turns red when it starts passing so the bug can be closed.
 
 ## Notes
-- **First run:** the locators were written from the screen labels in the Prototype Documentation and have not yet been run against the live site. If a test fails because a label is worded differently, update the locator, then re-run. Log a bug only if the *behaviour* is wrong.
+- Locators use the real labels of the live prototype (mapped on 3 Dec 2026). If the prototype's wording changes, update the locator; log a bug only if the *behaviour* is wrong.
 - Record each run's results in the Test Plan (§8 and §11). Save the HTML report or failure screenshots in `docs/testing/evidence/`.

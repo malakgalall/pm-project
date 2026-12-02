@@ -62,7 +62,7 @@ flowchart LR
     V --> P["Single-page prototype<br/>screens + in-memory sample data"]
 ```
 
-The prototype has no server logic. State (shortlist, applications, messages, admin decisions) lives in browser memory and resets on reload.
+The prototype has no server logic. It uses hash routes (`#/login`, `#/dashboard`, `#/discover`, `#/opportunities`, `#/post-opportunity`, `#/edit-profile`, `#/athlete-profile`, `#/shortlist`, `#/messages`, `#/scout-messages`, `#/admin`). State such as shortlists, notes and applications is kept in the browser's local storage, so it survives a reload but is never shared between devices.
 
 ### 2.3 Modules and responsibilities
 
@@ -288,8 +288,9 @@ Secrets are never committed. An `.env.example` with placeholders only is provide
 
 | Limitation | Reference |
 |---|---|
-| No backend: nothing is saved; reload resets state | BUG-02 |
-| Only the position filter changes search results | BUG-01 |
+| No backend: data is kept only in the browser's local storage, not shared between devices | (BUG-02 closed: data does persist per browser) |
+| Every role can open Admin review; menu items are not filtered by role | BUG-13 |
+| Athlete inbox shows other users' conversations | BUG-18 |
 | Video upload and playback simulated | BUG-03 |
 | No real accounts, lockout or password reset | BUG-04 |
 | Performance, security and uptime NFRs cannot be measured without a live system | Test Plan §9 |

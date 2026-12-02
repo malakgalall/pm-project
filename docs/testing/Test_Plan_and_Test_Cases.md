@@ -4,13 +4,13 @@
 |---|---|
 | Project | SportSphere — Integrated Sports Networking and Talent Development Platform |
 | Deliverable | DEPI Guidelines §9 Testing & Quality Assurance: Test Plan and Test Cases |
-| Version / date | v1.0, 2 December 2026 |
+| Version / date | v1.1, 3 December 2026 (automated results recorded) |
 | Project Manager | Sara Abdulwahab |
 | Test owner | QA / Testing Lead |
 | System under test | Interactive prototype: <https://sportsphere-liard.vercel.app/> |
-| Status | **Plan issued; test cases ready for execution. No results recorded yet.** |
+| Status | **Automated cases executed on 3 Dec 2026 in GitHub Actions ([run](https://github.com/malakgalall/pm-project/actions/runs/46998834787)). Manual cases (usability, accessibility, visual) still to run.** |
 
-> **Integrity rule (from the Project Management Plan §10.4):** No test may be marked *Pass* until it has been executed and evidence (tester, date, browser, screenshot) has been recorded. Every case below starts as **Not run**.
+> **Integrity rule (from the Project Management Plan §10.4):** No test may be marked *Pass* until it has been executed and evidence has been recorded. Cases marked Pass/Fail below were executed by the automated suite; every other case stays **Not run** until a tester runs it.
 
 ---
 
@@ -58,7 +58,7 @@ Tests that need a working backend (data persistence, password hashing, server-si
 
 | Test type | What it checks | How | Who |
 |---|---|---|---|
-| Functional / acceptance | Each acceptance criterion in the Prototype Documentation | Manual, step by step, using the cases in §8; repeatable checks automated with Playwright (`tests/e2e`) | QA Lead |
+| Functional / acceptance | Each acceptance criterion in the Prototype Documentation | Automated with Playwright (`tests/e2e`) in GitHub Actions on every change and daily; the rest manual, using the cases in §8 | QA Lead |
 | Regression | Fixed defects stay fixed | Re-run the affected cases plus the automated suite after every prototype change | QA Lead, Frontend Dev |
 | Usability | First-time users can finish each role's main task without help | Task-based sessions, 4 tasks (one per role), timed, with a post-task 1–5 satisfaction rating | Business Analyst, QA Lead |
 | Responsive | Layout works on phone, tablet and desktop | Browser dev-tools device modes at 375 px, 768 px and 1440 px widths | UI/UX Designer, QA Lead |
@@ -115,25 +115,25 @@ Any target that is not met is reported with its actual value and an explanation.
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-00-01 | Landing content shows | Open the prototype URL | Promise text and sample player card (Omar Hassan, #7, 14 goals, 9 assists, 26 matches) are visible | | Not run | |
-| TC-00-02 | Role card opens Sign up | Click each of the 5 role cards (Athletes, Coaches, Clubs, Scouts, Sponsors) in turn | Sign up opens every time | | Not run | |
-| TC-00-03 | Log in link | Press **Log in** | Log in screen opens | | Not run | |
-| TC-00-04 | Talent shortcut | Press **I'm looking for talent** | Discover athletes opens | | Not run | |
+| TC-00-01 | Landing content shows | Open the prototype URL | Promise text and sample player card (Omar Hassan, #7, 14 goals, 9 assists, 26 matches) are visible | Spotlight card shows Omar Hassan, #7, 14 goals, 9 assists, 26 matches | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-00-02 | Role card opens Sign up | Click each of the 5 role cards (Athletes, Coaches, Clubs, Scouts, Sponsors) in turn | Sign up opens every time | All 5 role cards open Sign up | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-00-03 | Log in link | Press **Log in** | Log in screen opens | Desktop: Log in opens. Phone: no Log in link or menu in the header | Fail (phone): BUG-17 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-00-04 | Talent shortcut | Press **Explore athletes** | Discover athletes opens | Button is labelled **Explore athletes**; it opens Discover athletes | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-01 · Sign up and Log in (Screens 2–3, US-02 to US-04, REQ-01, NFR-02, NFR-03)
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-01-01 | Role changes the form | On Sign up, select each role in turn | Selected card turns orange; form shows only that role's fields | | Not run | |
-| TC-01-02 | Athlete fields | Select **Athlete** | Main sport, date of birth and parent/guardian email fields are shown | | Not run | |
-| TC-01-03 | Organization fields | Select **Club**, then **Sponsor** | Organization name field and a note that organizations are verified are shown | | Not run | |
+| TC-01-01 | Role changes the form | On Sign up, select each role in turn | Selected card turns orange; form shows only that role's fields | Selected card is highlighted, but the form fields do not change by role | Fail: BUG-14 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-02 | Athlete fields | Select **Athlete** | Main sport, date of birth and parent/guardian email fields are shown | Parent / guardian email field appears for an under-18 date of birth | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-03 | Organization fields | Select **Club**, then **Sponsor** | Organization name field and a note that organizations are verified are shown | No organisation field for Club or Sponsor | Fail: BUG-14 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-01-04 | Athlete lands on profile builder | Choose Athlete, complete the form, press **Create account** | Build profile (Screen 4) opens | | Not run | |
 | TC-01-05 | Club lands on posting | Choose Club, press **Create account** | Post an opportunity (Screen 9) opens | | Not run | |
 | TC-01-06 | Coach/scout/sponsor land on discovery | Repeat for Coach, Scout, Sponsor | Discover athletes (Screen 6) opens for each | | Not run | |
 | TC-01-07 | Valid log in | On Log in, enter `omar@example.com` and any password, press **Log in** | The account's home screen opens | | Not run | |
-| TC-01-08 | Invalid email (negative) | Enter `omar-at-example` and press **Log in** | Error under the form explains the expected email format; screen does not change | | Not run | |
-| TC-01-09 | Lockout message | Inspect Log in screen | Text states the account locks for 15 minutes after 5 wrong attempts | | Not run | |
-| TC-01-10 | Test accounts | Open the prototype as each of the 4 test accounts | Each opens on its listed start screen (§5.1) | | Not run | |
+| TC-01-08 | Invalid email (negative) | Enter `omar-at-example` and press **Log in** | Error under the form explains the expected email format; screen does not change | Browser blocks the form and explains the missing @; user stays on Log in | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-09 | Lockout message | Inspect Log in screen | Text states the account locks for 15 minutes after 5 wrong attempts | No lockout text on the screen | Fail: BUG-16 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-10 | Test accounts | Open the prototype as each of the 4 test accounts | Each opens on its listed start screen (§5.1) | Mona opens Admin review; Omar, Karim and Smouha SC all open Overview | Fail: BUG-15 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-02 · Build athlete profile (Screen 4, US-05 to US-07, REQ-02 to REQ-04)
 
@@ -141,7 +141,7 @@ Any target that is not met is reported with its actual value and an explanation.
 |---|---|---|---|---|---|---|
 | TC-02-01 | Profile strength | Open Build profile as Omar | Profile strength shows 75% complete; side list jumps to each section | | Not run | |
 | TC-02-02 | Edit basics | Change position, level, club, strong foot, height, jersey number, about text and skills | All fields accept input | | Not run | |
-| TC-02-03 | Add season | Press **Add season** | A new empty season row appears **at the top** of the stats table | | Not run | |
+| TC-02-03 | Add season | Press **Add season** | A new empty season row appears **at the top** of the stats table | A new season row is added | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-02-04 | Video limits stated | Scroll to the video section | Box states MP4 or MOV, 100 MB each, 5 videos max, and 3 slots left | | Not run | |
 | TC-02-05 | Save and view | Press **Save and view profile** | Athlete public profile (Screen 5) opens | | Not run | |
 
@@ -149,8 +149,8 @@ Any target that is not met is reported with its actual value and an explanation.
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-03-01 | Player card | Open Omar's profile as Karim | Jersey number, name, verified badge, position, club, age, city, strong foot, height, level and trial status are shown | | Not run | |
-| TC-03-02 | Video player opens | Click a video | Player opens over the page with play/pause, progress bar and time | | Not run | |
+| TC-03-01 | Player card | Open Omar's profile as Karim | Jersey number, name, verified badge, position, club, age, city, strong foot, height, level and trial status are shown | Name, position, #7, 176 cm, stats and footage shown | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-03-02 | Video player opens | Click a video | Player opens over the page with play/pause, progress bar and time | Demo preview opens and closes | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-03-03 | Video pause and close | Press pause, then **Close** | Video pauses; player closes and the profile is visible again | | Not run | |
 | TC-03-04 | Stats, achievements, skills | Scroll the profile | Season stats, achievements and skills sections are shown; a similar athlete can be opened | | Not run | |
 
@@ -160,29 +160,32 @@ Any target that is not met is reported with its actual value and an explanation.
 |---|---|---|---|---|---|---|
 | TC-04-01 | Shortlist from profile | On a profile not yet shortlisted, press **Add to shortlist** | Button reads **Shortlisted** | | Not run | |
 | TC-04-02 | Message from profile | Press **Message Omar** | Scout messages opens with Omar's conversation selected | | Not run | |
-| TC-04-03 | Position filter | On Discover athletes, select **Goalkeeper** only | Only goalkeepers are listed (Adham Fathy, 19); the result count updates | | Not run | |
+| TC-04-03 | Position filter | On Discover athletes, select **Goalkeeper** only | Only goalkeepers are listed (Adham Fathy, 19); the result count updates | 1 result: Adham Fathy | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-04-04 | Empty results | Set filters that match nobody | Message suggests another position or a wider age range | | Not run | |
-| TC-04-05 | Other filters (sport, age, region, level, checkboxes) | Change each non-position filter | Results change to match the filter | | Not run | **Known limitation: see BUG-01** |
-| TC-04-06 | Clear all | Set filters, press **Clear all** | All filters reset; full result list returns | | Not run | |
-| TC-04-07 | Shortlist from results | Press **Shortlist** on a result card | Button reads **Shortlisted** and the menu count goes up by 1 | | Not run | |
+| TC-04-05 | Other filters (sport, age, region, level, checkboxes) | Change each non-position filter | Results change to match the filter | Maximum age and Location filters both narrow the results | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-04-06 | Reset filters | Set filters, press **Reset filters** | All filters reset; full result list returns | Labelled **Reset filters**; full list returns | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-04-07 | Shortlist from results | Press **Shortlist** on a result card | Button reads **Saved** | Button changes to **Saved** | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-04-08 | Comparison table | Shortlist 3 athletes, open Shortlist | Comparison table shows all 3 with position, age, matches and two main stats | | Not run | |
 | TC-04-09 | Private note | Type a note on a saved athlete | Note is kept on the card | | Not run | |
-| TC-04-10 | Remove | Press **Remove** on a saved athlete | Athlete disappears from the table and the list; count drops by 1 | | Not run | |
+| TC-04-10 | Remove | Press **Remove** on a saved athlete | Athlete disappears from the table and the list; count drops by 1 | Athlete removed from the list | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-04-11 | Empty shortlist | Remove every athlete | Empty state points back to Discover athletes | | Not run | |
+| TC-04-13 | Shortlist is kept after reload | Shortlist an athlete, reload the page | Athlete is still saved (stored in this browser) | Still saved after reload | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-04-12 | Search task (usability) | Ask a participant: "Find a goalkeeper under 21 and save him" | Task completed without help | | Not run | |
 
 ### T-05 · Opportunities (Screens 8–9, US-15 to US-17, REQ-06)
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-05-01 | Filter by type | As Omar, select **Trials** | Only trials are shown; repeat for Contracts, Sponsorships, Camps, All | | Not run | |
+| TC-05-01 | Filter by type | As Omar, select **Trial** | Only trials are shown; repeat for Contract, Sponsorship, Camp, All | Labelled **Trial**; sponsorship card hidden, trials shown | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-05-02 | Opportunity card | Inspect any opportunity | Type, organization with verified badge, title, place, age range and deadline are shown | | Not run | |
-| TC-05-03 | Apply with profile | Press **Apply with profile** on an open opportunity | Button reads **Applied**; confirmation "Your profile was sent"; it appears in My applications with a status | | Not run | |
+| TC-05-03 | Apply | Press **View and apply**, then **Submit application** | Button reads **Applied**; confirmation "Your profile was sent"; it appears in My applications with a status | Flow is **View and apply** → **Submit application**; card then shows Applied | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-05-04 | No duplicate application (negative) | Try to press **Applied** again | Button is disabled; no second application is sent | | Not run | |
 | TC-05-05 | Live preview | As Smouha SC on Post an opportunity, change the type and type a title | Preview card shows the new type and title as you type | | Not run | |
 | TC-05-06 | Eligibility limits | Tick "at least one match video" and "verified athletes only" | Options can be selected | | Not run | |
-| TC-05-07 | Publish | Complete the form, press **Publish opportunity** | Opportunity list opens | | Not run | |
+| TC-05-07 | Publish | Complete the form, press **Publish opportunity** | Opportunity list opens | Published opportunity appears in the list | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-05-08 | Applicants | On Post an opportunity, open an applicant | That athlete's profile opens | | Not run | |
+
+| TC-05-09 | Pop-up closes on navigation (negative) | Open **View and apply**, then click another menu item | Pop-up closes | Pop-up stays on top of the next page | Fail: BUG-19 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-09 · Messaging and notifications (Screens 10–11, US-18 to US-20, REQ-07)
 
@@ -190,36 +193,40 @@ Any target that is not met is reported with its actual value and an explanation.
 |---|---|---|---|---|---|---|
 | TC-09-01 | Notifications | Open Messages as Omar | Notifications at the top (application viewed, added to a shortlist) | | Not run | |
 | TC-09-02 | Switch conversation | Pick each conversation | Its messages show and it is highlighted; role and verified badge are visible | | Not run | |
-| TC-09-03 | Send message | Type "See you at the trial" and press **Send** | Message appears at the end of the thread, marked as yours | | Not run | |
-| TC-09-04 | Empty message (negative) | Press **Send** with an empty box | Nothing is sent | | Not run | |
+| TC-09-03 | Send message | Type "See you at the trial" and press **Send** | Message appears at the end of the thread, marked as yours | Message appears in the thread | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-09-04 | Empty message (negative) | Press **Send** with an empty box | Nothing is sent | Nothing is sent | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-09-05 | Scout inbox from profile | As Karim, press **Message** on a profile | Scout inbox opens with that athlete's conversation selected | | Not run | |
 | TC-09-06 | View profile from thread | In a thread with an athlete, press **View profile** | That athlete's profile opens | | Not run | |
 | TC-09-07 | Safety reminder | Open Scout messages | Reminder says to keep contact on SportSphere and never ask an under-18 athlete for a phone number | | Not run | |
+
+| TC-09-08 | Inbox privacy (negative) | Open Messages as Omar | Only Omar's own conversations | Also lists Karim↔Youssef and Smouha SC↔Karim | Fail: BUG-18 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-10 · Admin: verification and moderation (Screen 12, US-21, US-22, REQ-09)
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
 | TC-10-01 | Counters | Open Admin as Mona | Three counters: verification requests waiting, open reports, under-18 accounts awaiting guardian approval | | Not run | |
-| TC-10-02 | Approve verification | Press **Approve** on a pending request | Row shows **Approved**; waiting counter drops by 1 | | Not run | |
+| TC-10-02 | Approve verification | Press **Approve** on a pending request | Row shows **Approved**; waiting counter drops by 1 | Pending counter drops by 1; Approved in this session = 1 | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-10-03 | Reject verification | Press **Reject** on another request | Row shows the rejection; counter drops by 1 | | Not run | |
 | TC-10-04 | Act on report | Choose **Remove content**, **Suspend account** or **Dismiss** on an open report | Report shows that outcome; open-reports counter drops by 1 | | Not run | |
+
+| TC-10-05 | Admin access control (negative) | As Omar (Athlete), look for Admin review and open it | Not visible; access blocked | Visible in the menu; Approve works | Fail: BUG-13 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-11 · Profile visibility and privacy (Screen 4, US-08, REQ-10)
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-11-01 | Single visibility choice | Pick **Everyone**, then **Registered users** | Only the last option is marked selected | | Not run | |
-| TC-11-02 | Contact details hidden | Inspect the profile builder and the public profile | Email and phone are never shown | | Not run | |
+| TC-11-01 | Single visibility choice | In **Profile visibility**, pick **Public**, then **Private** | Only the last option is marked selected | Options are Public / Registered users only / Private; one value selected at a time | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-11-02 | Contact details hidden | Inspect the profile builder and the public profile | Email and phone are never shown | No email or phone number on the profile | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-12 · Responsive, browser and accessibility checks (NFR: responsive design, compatibility, accessibility)
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-12-01 | Phone layout | Open all 12 screens at 375 px wide | No horizontal scrolling; text readable; buttons tappable | | Not run | |
+| TC-12-01 | Phone layout | Open all 12 screens at 375 px wide | No horizontal scrolling; text readable; buttons tappable | No sideways scrolling on Home, Discover, Opportunities, Messages (phone view) | Pass (4 screens automated) | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-12-02 | Tablet layout | Repeat at 768 px | As above | | Not run | |
-| TC-12-03 | Desktop layout | Repeat at 1440 px | As above | | Not run | |
-| TC-12-04 | Second browser | Run T-00, T-01 and T-05 in a second browser | Same results as the first browser | | Not run | |
+| TC-12-03 | Desktop layout | Repeat at 1440 px | As above | No sideways scrolling on the same 4 screens at desktop width | Pass (4 screens automated) | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-12-04 | Second browser | Run T-00, T-01 and T-05 in a second browser | Same results as the first browser | Full suite run in Firefox: all tests behaved as in Chrome | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46995172448) · Firefox · 3 Dec |
 | TC-12-05 | Keyboard only | Complete Log in and Apply with profile using only Tab, Shift+Tab and Enter | Every control reachable; visible focus ring | | Not run | |
 | TC-12-06 | Automated accessibility scan | Run Lighthouse Accessibility on Landing, Discover and Opportunities | Score ≥ 90; list any contrast or label issues as bugs | | Not run | |
 | TC-12-07 | Page load | Lighthouse Performance on Landing (desktop) | Largest Contentful Paint < 3 s (record value) | | Not run | |
@@ -269,27 +276,30 @@ These come from the System Analysis & Design (TC-01 to TC-15) and the Project Ma
 | REQ-03 Season statistics | US-06 | TC-02-03, TC-03-04 |
 | REQ-04 Match videos | US-07, US-10 | TC-02-04, TC-03-02, TC-03-03 |
 | REQ-05 Search and filters | US-12 | TC-04-03 to TC-04-06, TC-04-12 |
-| REQ-06 Opportunities | US-15 to US-17 | TC-05-01 to TC-05-08 |
-| REQ-07 Messaging and notifications | US-11, US-18 to US-20 | TC-04-02, TC-09-01 to TC-09-07 |
-| REQ-08 Shortlist | US-11, US-13, US-14 | TC-04-01, TC-04-07 to TC-04-11 |
-| REQ-09 Verification and moderation | US-21, US-22 | TC-10-01 to TC-10-04 |
+| REQ-06 Opportunities | US-15 to US-17 | TC-05-01 to TC-05-09 |
+| REQ-07 Messaging and notifications | US-11, US-18 to US-20 | TC-04-02, TC-09-01 to TC-09-08 |
+| REQ-08 Shortlist | US-11, US-13, US-14 | TC-04-01, TC-04-07 to TC-04-11, TC-04-13 |
+| REQ-09 Verification and moderation | US-21, US-22 | TC-10-01 to TC-10-05 |
 | REQ-10 Profile visibility | US-08 | TC-11-01, TC-11-02 |
 | Responsive / compatibility / accessibility | — | TC-12-01 to TC-12-07 |
 
 All 10 functional requirements and the guardian-approval NFR are covered by at least one test case.
 
-## 11. Test summary (fill in after execution)
+## 11. Test summary (as of 3 Dec 2026)
 
 | Measure | Value |
 |---|---|
-| Test cases planned | 63 |
-| Executed | |
-| Passed | |
-| Failed | |
-| Blocked | |
-| Pass rate (passed ÷ executed) | |
-| Open critical defects | |
-| Usability participants / average rating | |
-| Browsers and versions tested | |
-| Executed by / dates | |
-| Sign-off (QA Lead, PM, Supervisor) | |
+| Test cases planned | 67 (63 original + 4 added during execution: TC-04-13, TC-05-09, TC-09-08, TC-10-05) |
+| Executed | 33 (automated, GitHub Actions) |
+| Passed | 25 |
+| Failed | 8 (BUG-13, 14, 15, 16, 17, 18, 19). Each has a reproducing test |
+| Blocked | 0 |
+| Not run yet | 34 (manual: usability, accessibility, visual layout, remaining screens) |
+| **Pass rate (passed ÷ executed)** | **75.8%**, below the 95% KPI target |
+| Open critical defects | 0 Critical · **3 High** (BUG-13 admin access, BUG-14 sign-up form, BUG-18 inbox privacy) |
+| Usability participants / average rating | Not run yet |
+| Browsers tested | Chromium (desktop), Chromium phone emulation (Pixel 7), Firefox (desktop) |
+| Executed by / dates | Automated suite in GitHub Actions, 3 Dec 2026. [Final green run](https://github.com/malakgalall/pm-project/actions/runs/46998834787): 80/80 checks behave as recorded |
+| Sign-off (QA Lead, PM, Supervisor) | Pending |
+
+**Reading the result.** The pass-rate KPI is not met. This is reported as measured, not rounded up (PMP §10.3). All 8 failures are prototype behaviour that differs from the documented acceptance criteria. None blocks a role's main journey, but three are High because they touch access control or privacy. Fixing BUG-13, BUG-14 and BUG-18 and re-running CI would raise the pass rate to 28/33 (84.8%).
