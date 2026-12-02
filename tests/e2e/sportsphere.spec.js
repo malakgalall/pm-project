@@ -97,7 +97,7 @@ test.describe('T-01 Sign up and Log in', () => {
     await page.getByRole('button', { name: 'Log in', exact: true }).click();
     await expect(page).toHaveURL(/#\/login/);
     const msg = await page.getByLabel('Email address').evaluate((e) => /** @type {HTMLInputElement} */ (e).validationMessage);
-    expect(msg).toContain('@');
+    expect(msg.length).toBeGreaterThan(0); // browser explains the expected format (wording differs per browser)
   });
 
   test('TC-01-09 lockout rule (15 minutes after 5 attempts) is stated', async ({ page }) => {
