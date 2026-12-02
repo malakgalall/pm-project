@@ -1,5 +1,7 @@
-<img width="1600" height="600" alt="WhatsApp Image 2026-11-27 at 11 00 41 PM" src="https://github.com/user-attachments/assets/c1278045-a6ab-4941-923c-2f5bf1cd4bca" />
+<img width="1600" height="600" alt="SportSphere banner" src="https://github.com/user-attachments/assets/c1278045-a6ab-4941-923c-2f5bf1cd4bca" />
 
+
+<div align="center">
 
 # SportSphere
 
@@ -282,6 +284,12 @@ The repository contains the supporting documentation produced for the project.
 | [SportSphere Prototype Documentation](./SportSphere%20%E2%80%93%20Prototype%20Documentation.pdf) | Documentation of the interactive prototype |
 | [SportSphere Project Management Plan](./SportSphere%20%E2%80%94%20Project%20Management%20Plan.pdf) | Project planning and management details |
 | [System Analysis & Design](./SportSphere_System_Analysis_and_Design_v1.pdf) | System analysis and design documentation |
+| [Test Plan & Test Cases](./docs/testing/Test_Plan_and_Test_Cases.md) | Test strategy, 63 test cases, usability script, traceability |
+| [Bug Reports](./docs/testing/Bug_Reports.md) | Defect log with severity, status and resolution |
+| [Automated Tests](./tests/README.md) | Playwright end-to-end tests for the prototype |
+| [User Manual](./docs/User_Manual.md) | Step-by-step guide for athletes, talent seekers, clubs and admins |
+| [Technical Documentation](./docs/Technical_Documentation.md) | Architecture, database schema and API documentation |
+| [Change Requests](./docs/decisions/Change_Requests.md) | Change log and deliverable map |
 
 These documents provide additional context beyond the overview presented in this README.
 
