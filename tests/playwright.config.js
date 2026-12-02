@@ -2,13 +2,14 @@
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: '.',
-  testMatch: process.env.EXPLORE ? 'explore/**/*.spec.js' : 'e2e/**/*.spec.js',
+  testDir: './e2e',
   timeout: 30_000,
-  retries: 1,
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: process.env.SPORTSPHERE_URL || 'https://sportsphere-liard.vercel.app/',
+    actionTimeout: 8_000,
+    navigationTimeout: 15_000,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },

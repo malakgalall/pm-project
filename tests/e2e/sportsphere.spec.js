@@ -2,193 +2,342 @@
 /**
  * SportSphere: automated acceptance tests for the clickable prototype.
  *
- * Each test maps to a manual test case in docs/testing/Test_Plan_and_Test_Cases.md
- * (the ID is in the test title). The locators use the visible labels
- * documented in "SportSphere – Prototype Documentation" (26 Nov 2026), for example
- * "Add to shortlist", "Apply with profile" and "Publish opportunity".
+ * Each test title starts with the manual test-case ID from
+ * docs/testing/Test_Plan_and_Test_Cases.md. Locators use the real labels of the
+ * live prototype (mapped in CI on 3 Dec 2026).
  *
- * FIRST RUN: this suite was written from the documentation and has not yet been
- * run against the live prototype. If a label differs slightly on screen, fix the
- * locator in the `go` helpers or the test, not the expected behaviour.
+ * Tests wrapped in `knownDefect(...)` assert the DOCUMENTED behaviour and are
+ * expected to fail until the linked bug (docs/testing/Bug_Reports.md) is fixed.
+ * Playwright reports them as "expected failure"; if one starts passing, CI
+ * turns red so the bug can be closed.
  *
- * The prototype has no backend, so every test starts from the landing page and
- * never reloads in the middle (state resets on reload; see BUG-02).
+ * Every test gets a fresh browser context, so data the prototype keeps in
+ * localStorage never leaks between tests.
  */
 const { test, expect } = require('@playwright/test');
 
-// ---------- navigation helpers ----------
-const go = {
-  async landing(page) {
-    await page.goto('/');
-    await expect(page.getByText(/SportSphere/i).first()).toBeVisible();
-  },
-  async login(page) {
-    await go.landing(page);
-    await page.getByRole('button', { name: /^log in$/i }).or(page.getByRole('link', { name: /^log in$/i })).first().click();
-    await expect(page.getByLabel(/email/i).first()).toBeVisible();
-  },
-  /** Open the prototype as one of the four documented test accounts. */
-  async as(page, who) {
-    await go.login(page);
-    await page.getByText(new RegExp(who, 'i')).first().click();
-  },
-  async discover(page) {
-    await go.landing(page);
-    await page.getByText(/looking for talent/i).first().click();
-    await expect(page.getByText(/discover athletes/i).first()).toBeVisible();
-  },
-};
+const knownDefect = (bug) => test.fail(true, `Known defect ${bug}: see docs/testing/Bug_Reports.md`);
+
+// ---------- helpers ----------
+async function demo(page, who) {
+  await page.goto('/#/login');
+  await page.getByRole('button', { name: new RegExp(who) }).click();
+  await page.waitForURL(/#\/(dashboard|admin|opportunities|discover|post-opportunity|edit-profile)/);
+}
+const bodyText = (page) => page.locator('body').innerText();
+async function number(page, label) {
+  const m = (await bodyText(page)).match(new RegExp(`(\\d+)\\s*\\n+\\s*${label}`));
+  return m ? Number(m[1]) : NaN;
+}
+async function resultCount(page) {
+  const m = (await bodyText(page)).match(/(\d+) results/);
+  return m ? Number(m[1]) : NaN;
+}
 
 // ---------- T-00 Landing ----------
 test.describe('T-00 Landing page', () => {
   test('TC-00-01 sample player card is shown', async ({ page }) => {
-    await go.landing(page);
-    await expect(page.getByText(/Omar Hassan/).first()).toBeVisible();
+    await page.goto('/');
+    await expect(page.getByText('ATHLETE SPOTLIGHT')).toBeVisible();
+    await expect(page.getByText('Omar Hassan').first()).toBeVisible();
   });
 
   for (const role of ['Athletes', 'Coaches', 'Clubs', 'Scouts', 'Sponsors']) {
     test(`TC-00-02 role card "${role}" opens Sign up`, async ({ page }) => {
-      await go.landing(page);
-      await page.getByText(new RegExp(`^${role}$`, 'i')).first().click();
-      await expect(page.getByRole('button', { name: /create account/i })).toBeVisible();
+      await page.goto('/');
+      await page.getByRole('link', { name: new RegExp(`^${role}`) }).click();
+      await expect(page).toHaveURL(/#\/signup/);
+      await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
     });
   }
 
-  test('TC-00-03 Log in opens the Log in screen', async ({ page }) => {
-    await go.login(page);
-    await expect(page.getByLabel(/password/i).first()).toBeVisible();
+  test('TC-00-03 Log in link in the header opens Log in', async ({ page, isMobile }) => {
+    if (isMobile) knownDefect('BUG-17 (no Log in link or menu on phones)');
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Log in', exact: true }).click({ timeout: 5000 });
+    await expect(page).toHaveURL(/#\/login/);
   });
 
-  test("TC-00-04 I'm looking for talent opens Discover athletes", async ({ page }) => {
-    await go.discover(page);
+  test('TC-00-04 Explore athletes opens Discover athletes', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Explore athletes' }).click();
+    await expect(page).toHaveURL(/#\/discover/);
   });
 });
 
 // ---------- T-01 Sign up / Log in ----------
 test.describe('T-01 Sign up and Log in', () => {
-  test('TC-01-02 athlete form asks for a guardian email', async ({ page }) => {
-    await go.landing(page);
-    await page.getByText(/^Athletes$/i).first().click();
-    await expect(page.getByText(/guardian/i).first()).toBeVisible();
-    await expect(page.getByText(/date of birth/i).first()).toBeVisible();
+  test('TC-01-01 choosing a role marks only that card selected', async ({ page }) => {
+    await page.goto('/#/signup');
+    await page.getByRole('button', { name: /^Club/ }).click();
+    await expect(page.getByRole('button', { name: /^Club/ })).toHaveClass(/active/);
+    await expect(page.getByRole('button', { name: /^Athlete/ })).not.toHaveClass(/active/);
   });
 
-  test('TC-01-03 club form asks for an organization name', async ({ page }) => {
-    await go.landing(page);
-    await page.getByText(/^Clubs$/i).first().click();
-    await expect(page.getByText(/organi[sz]ation/i).first()).toBeVisible();
+  test('TC-01-02 athlete under 18 is asked for a guardian email', async ({ page }) => {
+    await page.goto('/#/signup');
+    await page.getByRole('button', { name: /^Athlete/ }).click();
+    await page.getByLabel('Date of birth').fill('2012-05-05');
+    await expect(page.getByLabel('Parent / guardian email')).toBeVisible();
   });
 
-  test('TC-01-08 invalid email shows an error and stays on Log in', async ({ page }) => {
-    await go.login(page);
-    await page.getByLabel(/email/i).first().fill('omar-at-example');
-    await page.getByLabel(/password/i).first().fill('whatever123');
-    await page.getByRole('button', { name: /^log in$/i }).click();
-    await expect(page.getByText(/valid email|email format|@/i).first()).toBeVisible();
-    await expect(page.getByLabel(/password/i).first()).toBeVisible(); // still on Log in
+  test('TC-01-03 club sign-up asks for an organisation name', async ({ page }) => {
+    knownDefect('BUG-14 (same form for every role)');
+    await page.goto('/#/signup');
+    await page.getByRole('button', { name: /^Club/ }).click();
+    await expect(page.getByLabel(/organi[sz]ation/i)).toBeVisible({ timeout: 3000 });
   });
 
-  test('TC-01-09 lockout rule is stated', async ({ page }) => {
-    await go.login(page);
-    await expect(page.getByText(/15 minutes/i).first()).toBeVisible();
+  test('TC-01-08 invalid email is rejected and the user stays on Log in', async ({ page }) => {
+    await page.goto('/#/login');
+    await page.getByLabel('Email address').fill('omar-at-example');
+    await page.getByLabel('Password').fill('abcdef1');
+    await page.getByRole('button', { name: 'Log in', exact: true }).click();
+    await expect(page).toHaveURL(/#\/login/);
+    const msg = await page.getByLabel('Email address').evaluate((e) => /** @type {HTMLInputElement} */ (e).validationMessage);
+    expect(msg).toContain('@');
+  });
+
+  test('TC-01-09 lockout rule (15 minutes after 5 attempts) is stated', async ({ page }) => {
+    knownDefect('BUG-16 (lockout rule not shown)');
+    await page.goto('/#/login');
+    await expect(page.getByText(/15 minutes/i)).toBeVisible({ timeout: 3000 });
+  });
+
+  test('TC-01-10a admin demo account opens Admin review', async ({ page }) => {
+    await demo(page, 'Mona Ibrahim');
+    await expect(page).toHaveURL(/#\/admin/);
+  });
+
+  test('TC-01-10b athlete demo account opens Opportunities', async ({ page }) => {
+    knownDefect('BUG-15 (all non-admin demo accounts open Overview)');
+    await demo(page, 'Omar Hassan');
+    await expect(page).toHaveURL(/#\/opportunities/, { timeout: 3000 });
+  });
+});
+
+// ---------- T-02 / T-11 Build profile ----------
+test.describe('T-02 Build athlete profile', () => {
+  test('TC-02-03 Add season adds a season row', async ({ page }) => {
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/edit-profile');
+    const rows = page.getByRole('button', { name: 'Remove season' });
+    const before = await rows.count();
+    await page.getByRole('button', { name: 'Add season' }).click();
+    await expect(rows).toHaveCount(before + 1);
+  });
+
+  test('TC-11-01 profile visibility has one selected value', async ({ page }) => {
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/edit-profile');
+    const vis = page.getByLabel('Profile visibility');
+    await vis.selectOption({ label: 'Private' });
+    await expect(vis).toHaveValue(/private/i);
+  });
+});
+
+// ---------- T-03 Athlete profile ----------
+test.describe('T-03 Athlete public profile', () => {
+  test('TC-03-01 player card shows the key facts', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/athlete-profile');
+    for (const t of ['Omar Hassan', 'Right winger', '#7', '176 cm', 'Season statistics', 'Match footage']) {
+      await expect(page.getByText(t).first()).toBeVisible();
+    }
+  });
+
+  test('TC-03-02 clicking a video opens a preview that can be closed', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/athlete-profile');
+    await page.getByRole('button', { name: /Season highlights/ }).click();
+    const close = page.getByRole('button', { name: /close/i }).first();
+    await expect(close).toBeVisible();
+    await close.click();
+    await expect(close).toBeHidden();
+  });
+
+  test('TC-11-02 email and phone are not shown on the public profile', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/athlete-profile');
+    const text = await page.locator('main').innerText().catch(() => bodyText(page));
+    expect(text).not.toMatch(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}/i);
+    expect(text).not.toMatch(/\+?\d[\d\s-]{9,}\d/);
   });
 });
 
 // ---------- T-04 Discover / Shortlist ----------
 test.describe('T-04 Discover, shortlist and compare', () => {
   test('TC-04-03 Goalkeeper filter shows only Adham Fathy', async ({ page }) => {
-    await go.discover(page);
-    await page.getByRole('button', { name: /^goalkeeper$/i }).or(page.getByText(/^Goalkeeper$/)).first().click();
-    await expect(page.getByText(/Adham Fathy/).first()).toBeVisible();
-    await expect(page.getByText(/Omar Hassan/)).toHaveCount(0);
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/discover');
+    await page.getByRole('button', { name: 'Goalkeeper', exact: true }).click();
+    await expect(page.getByText('1 results')).toBeVisible();
+    await expect(page.getByText('Adham Fathy').first()).toBeVisible();
+    await expect(page.getByText('Omar Hassan ✓')).toHaveCount(0);
   });
 
-  test('TC-04-07 Shortlist on a result card updates button and count', async ({ page }) => {
-    await go.discover(page);
-    const firstShortlist = page.getByRole('button', { name: /^shortlist$/i }).first();
-    await firstShortlist.click();
-    await expect(page.getByRole('button', { name: /^shortlisted$/i }).first()).toBeVisible();
+  test('TC-04-05a maximum age filter narrows the results', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/discover');
+    const all = await resultCount(page);
+    await page.getByLabel('Maximum age').fill('18');
+    await page.getByLabel('Maximum age').press('Tab');
+    await expect.poll(() => resultCount(page)).toBeLessThan(all);
   });
 
-  test('TC-04-06 Clear all resets the filters', async ({ page }) => {
-    await go.discover(page);
-    await page.getByText(/^Goalkeeper$/).first().click();
-    await page.getByText(/clear all/i).first().click();
-    await expect(page.getByText(/Omar Hassan/).first()).toBeVisible();
+  test('TC-04-05b location filter narrows the results', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/discover');
+    const all = await resultCount(page);
+    await page.getByLabel('Location').selectOption({ label: 'Cairo' });
+    await expect.poll(() => resultCount(page)).toBeLessThan(all);
+  });
+
+  test('TC-04-06 Reset filters brings back all results', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/discover');
+    const all = await resultCount(page);
+    await page.getByRole('button', { name: 'Goalkeeper', exact: true }).click();
+    await page.getByRole('button', { name: 'Reset filters' }).click();
+    await expect.poll(() => resultCount(page)).toBe(all);
+  });
+
+  test('TC-04-07 Shortlist on a result card changes it to Saved', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/discover');
+    const saved = page.getByRole('button', { name: 'Saved', exact: true });
+    const before = await saved.count();
+    await page.getByRole('button', { name: 'Shortlist', exact: true }).first().click();
+    await expect(saved).toHaveCount(before + 1);
+  });
+
+  test('TC-04-10 Remove takes an athlete off the shortlist', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/shortlist');
+    const removes = page.getByRole('button', { name: /^Remove / });
+    const before = await removes.count();
+    await removes.first().click();
+    await expect(removes).toHaveCount(before - 1);
+  });
+
+  test('TC-04-13 shortlist survives a page reload (saved in this browser)', async ({ page }) => {
+    await demo(page, 'Karim Adel');
+    await page.goto('/#/discover');
+    await page.getByRole('button', { name: 'Shortlist', exact: true }).first().click();
+    const saved = await page.getByRole('button', { name: 'Saved', exact: true }).count();
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Saved', exact: true })).toHaveCount(saved);
   });
 });
 
 // ---------- T-05 Opportunities ----------
 test.describe('T-05 Opportunities', () => {
-  test('TC-05-03 / TC-05-04 apply once, then the button is disabled', async ({ page }) => {
-    await go.as(page, 'Omar');
-    const apply = page.getByRole('button', { name: /apply with profile/i }).first();
-    await apply.click();
-    const applied = page.getByRole('button', { name: /^applied$/i }).first();
-    await expect(applied).toBeVisible();
-    await expect(applied).toBeDisabled();
-    await expect(page.getByText(/your profile was sent/i).first()).toBeVisible();
+  test('TC-05-01 Trial filter hides other types', async ({ page }) => {
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/opportunities');
+    await expect(page.getByText('Boot and kit deal for academy players')).toBeVisible();
+    await page.getByRole('button', { name: 'Trial', exact: true }).click();
+    await expect(page.getByText('Boot and kit deal for academy players')).toBeHidden();
+    await expect(page.getByText('Open trial for U19 wingers and strikers')).toBeVisible();
   });
 
-  test('TC-05-01 Trials filter shows trials only', async ({ page }) => {
-    await go.as(page, 'Omar');
-    await page.getByRole('button', { name: /^trials$/i }).or(page.getByText(/^Trials$/)).first().click();
-    await expect(page.getByText(/^(Contract|Sponsorship|Camp)$/i)).toHaveCount(0);
+  test('TC-05-03 / TC-05-04 apply once, then the card reads Applied', async ({ page }) => {
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/opportunities');
+    const applied = page.getByText('Applied', { exact: true });
+    const before = await applied.count();
+    await page.getByRole('button', { name: 'View and apply' }).first().click();
+    const box = page.getByRole('checkbox').last();
+    if (await box.isVisible()) await box.check();
+    await page.getByRole('button', { name: 'Submit application' }).click();
+    await expect(applied).toHaveCount(before + 1);
+    await expect(page.getByRole('button', { name: 'View and apply' })).toHaveCount(4 - (before + 1));
   });
 
-  test('TC-05-05 Post an opportunity: preview follows the title', async ({ page }) => {
-    await go.as(page, 'Smouha');
-    const title = 'U19 Striker Trial – Automated Test';
-    await page.getByLabel(/title/i).first().fill(title);
-    await expect(page.getByText(title).nth(0)).toBeVisible();
+  test('TC-05-09 application pop-up closes when leaving the page', async ({ page }) => {
+    knownDefect('BUG-19 (apply pop-up stays open on other pages)');
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/opportunities');
+    await page.getByRole('button', { name: 'View and apply' }).first().click();
+    await page.goto('/#/dashboard');
+    await expect(page.getByRole('button', { name: 'Submit application' })).toBeHidden({ timeout: 3000 });
+  });
+
+  test('TC-05-07 publishing an opportunity adds it to the list', async ({ page }) => {
+    await demo(page, 'Smouha SC');
+    await page.goto('/#/post-opportunity');
+    const title = `U19 goalkeeper trial ${Date.now()}`;
+    await page.getByLabel('Opportunity title').fill(title);
+    await page.getByLabel('Organisation').fill('Smouha SC');
+    await page.getByLabel('Opportunity type').selectOption({ label: 'Trial' });
+    await page.getByLabel('Location').fill('Alexandria');
+    await page.getByLabel('Minimum age').fill('17');
+    await page.getByLabel('Maximum age').fill('19');
+    await page.getByLabel('Positions / eligibility').fill('Goalkeeper');
+    await page.getByLabel('Application deadline').fill('2026-12-30');
+    await page.getByLabel('Description').fill('Open trial for U19 goalkeepers. Bring recent match footage.');
+    for (const c of await page.getByRole('checkbox').all()) await c.check();
+    await page.getByRole('button', { name: 'Publish opportunity' }).click();
+    await page.goto('/#/opportunities');
+    await expect(page.getByText(title)).toBeVisible();
   });
 });
 
 // ---------- T-09 Messaging ----------
 test.describe('T-09 Messaging', () => {
-  test('TC-09-03 / TC-09-04 send a message; empty message is not sent', async ({ page }) => {
-    await go.as(page, 'Omar');
-    await page.getByText(/^messages$/i).first().click();
-    const box = page.getByRole('textbox').last();
-    const send = page.getByRole('button', { name: /^send$/i });
+  test('TC-09-03 a typed message appears in the thread', async ({ page }) => {
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/messages');
+    const msg = `See you at the trial ${Date.now()}`;
+    await page.getByPlaceholder('Write a message…').fill(msg);
+    await page.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(page.getByText(msg).first()).toBeVisible();
+  });
 
-    const before = await page.getByText(/See you at the trial/).count();
-    await box.fill('');
-    await send.click().catch(() => {}); // may be disabled, which also passes
-    await expect(page.getByText(/See you at the trial/)).toHaveCount(before);
+  test('TC-09-04 an empty message is not sent', async ({ page }) => {
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/messages');
+    const thread = await bodyText(page);
+    await page.getByPlaceholder('Write a message…').fill('   ');
+    await page.getByRole('button', { name: 'Send', exact: true }).click({ timeout: 3000 }).catch(() => {});
+    expect(await bodyText(page)).toBe(thread);
+  });
 
-    await box.fill('See you at the trial');
-    await send.click();
-    await expect(page.getByText('See you at the trial').last()).toBeVisible();
+  test('TC-09-08 athlete inbox shows only the athlete’s own conversations', async ({ page }) => {
+    knownDefect('BUG-18 (athlete inbox lists other users’ conversations)');
+    await demo(page, 'Omar Hassan');
+    await page.goto('/#/messages');
+    await expect(page.getByText('Hi Youssef, are you available for a trial')).toHaveCount(0, { timeout: 3000 });
   });
 });
 
 // ---------- T-10 Admin ----------
 test.describe('T-10 Admin', () => {
-  test('TC-10-02 Approve shows Approved', async ({ page }) => {
-    await go.as(page, 'Mona');
-    await page.getByRole('button', { name: /^approve$/i }).first().click();
-    await expect(page.getByText(/^approved$/i).first()).toBeVisible();
+  test('TC-10-02 Approve lowers the pending counter', async ({ page }) => {
+    await demo(page, 'Mona Ibrahim');
+    const before = await number(page, 'Pending verification requests');
+    await page.getByRole('button', { name: 'Approve' }).first().click();
+    await expect.poll(() => number(page, 'Pending verification requests')).toBe(before - 1);
+    await expect.poll(() => number(page, 'Approved in this session')).toBe(1);
   });
-});
 
-// ---------- T-11 Visibility ----------
-test.describe('T-11 Profile visibility', () => {
-  test('TC-11-02 email and phone are not shown on the public profile', async ({ page }) => {
-    await go.discover(page);
-    await page.getByRole('button', { name: /view profile/i }).first().click();
-    await expect(page.getByText(/@[a-z0-9-]+\.[a-z]{2,}/i)).toHaveCount(0);
-    await expect(page.getByText(/\+?\d[\d\s-]{9,}/)).toHaveCount(0);
+  test('TC-10-05 an athlete cannot open Admin review', async ({ page }) => {
+    knownDefect('BUG-13 (every role can open Admin review)');
+    await demo(page, 'Omar Hassan');
+    await expect(page.getByRole('link', { name: 'Admin review' })).toHaveCount(0, { timeout: 3000 });
+    await page.goto('/#/admin');
+    await expect(page.getByRole('button', { name: 'Approve' })).toHaveCount(0, { timeout: 3000 });
   });
 });
 
 // ---------- T-12 Responsive ----------
 test.describe('T-12 Responsive', () => {
-  test('TC-12-01 no horizontal scrolling on the landing page', async ({ page }) => {
-    await go.landing(page);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-    );
-    expect(overflow).toBeLessThanOrEqual(1);
-  });
+  for (const route of ['#/home', '#/discover', '#/opportunities', '#/messages']) {
+    test(`TC-12-01 no horizontal scrolling on ${route}`, async ({ page }) => {
+      await demo(page, 'Karim Adel');
+      await page.goto('/' + route);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+    });
+  }
 });
