@@ -6,6 +6,11 @@ on:
     paths: ['tests/**', '.github/workflows/e2e-tests.yml']
   pull_request:
   workflow_dispatch:        # run manually from the Actions tab
+    inputs:
+      firefox:
+        description: 'Also run in Firefox'
+        type: boolean
+        default: false
   schedule:
     - cron: '17 6 * * *'    # daily check that the live prototype still works
 
@@ -22,11 +27,12 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx playwright install --with-deps chromium firefox
+      - run: npx playwright install --with-deps chromium ${{ inputs.firefox && 'firefox' || '' }}
       - name: Run Playwright tests against the live prototype
         run: npx playwright test
         env:
           SPORTSPHERE_URL: https://sportsphere-liard.vercel.app/
+          FIREFOX: ${{ inputs.firefox && '1' || '' }}
       - name: Upload test report (evidence)
         if: always()
         uses: actions/upload-artifact@v4

@@ -12,7 +12,8 @@ Playwright end-to-end tests for the SportSphere clickable prototype. Each test t
 cd tests
 npm install
 npx playwright install        # downloads Chrome, Firefox and the mobile emulation
-npm test                      # runs every test on desktop Chrome, a phone viewport and Firefox
+npm test                      # runs every test on desktop Chrome and a phone viewport
+FIREFOX=1 npm test            # also runs them in Firefox
 npm run report                # opens the HTML report
 ```
 

@@ -8,7 +8,7 @@
 | Version / date | v1.0, 2 December 2026 |
 | Applies to | SportSphere interactive prototype: <https://sportsphere-liard.vercel.app/> |
 
-> **Read this first:** SportSphere is currently an **interactive prototype** that uses invented sample data. You can click through every screen, but nothing is saved. If you reload the page, your shortlist, applications and messages reset. Do not enter real personal information.
+> **Read this first:** SportSphere is currently an **interactive prototype** that uses invented sample data. What you do (shortlists, applications, notes, messages) is saved **only in your own browser**. Nothing is sent to a server, and clearing your browser data resets it. Do not enter real personal information.
 
 ---
 
@@ -44,58 +44,61 @@ Go to <https://sportsphere-liard.vercel.app/> in Chrome, Edge, Firefox or Safari
 ### 2.2 The landing page
 - Read what SportSphere offers and look at the sample player card.
 - **Choose a role card** (Athletes, Coaches, Clubs, Scouts or Sponsors) to sign up.
-- Press **I'm looking for talent** to go straight to athlete search.
-- Press **Log in** if you already have an account.
+- Press **Explore athletes** to go straight to athlete search.
+- Press **Log in** (top right) if you already have an account. On a phone, use **Demo access** at the bottom of the page.
 
 ### 2.3 Create an account
-1. Pick your role. The selected card turns orange, and the form shows only the fields you need.
-2. Fill in the form:
-   - **Athletes:** main sport, date of birth and, **if you are under 18, a parent or guardian email**. Your guardian must approve your account.
-   - **Clubs and sponsors:** your organization's name. The SportSphere team verifies organizations before they can contact athletes.
-3. Press **Create account**. You go to the first screen for your role: athletes go to *Build profile*, clubs to *Post an opportunity*, and coaches, scouts and sponsors to *Discover athletes*.
+1. Under **I'm joining as**, pick your role: Athlete, Coach, Club, Scout or Sponsor. The selected card is highlighted.
+2. Fill in full name, email address, password (at least 6 characters), city, primary sport and date of birth.
+   - **If you are under 18**, a **Parent / guardian email** field appears. A parent or guardian must be involved.
+   - **Clubs and sponsors:** the SportSphere team verifies organisations before they can contact athletes.
+3. Tick the demo terms box and press **Create account**.
 
 ### 2.4 Log in
-1. Enter your email and password and press **Log in**.
-2. If the email is not in a valid format, an error under the form explains what is expected.
-3. Use **Forgot your password?** if needed, and tick **Keep me logged in** on your own device.
-4. After **5 wrong attempts** the account locks for **15 minutes**.
+1. Enter your email address and password and press **Log in**.
+2. If the email is not in a valid format (for example, it is missing an @), the browser points it out and you stay on the Log in screen.
+3. Use **Forgot password?** if needed, and tick **Remember me** on your own device.
 
 ### 2.5 Try it with a demo account
-On the Log in screen you can open the prototype as one of these sample users:
+On the Log in screen, under **Explore with a demo account**, click a sample user. No password is needed.
 
 | Demo account | Role | Opens on |
 |---|---|---|
-| Omar Hassan | Athlete | Opportunities |
-| Karim Adel | Scout | Discover athletes |
-| Smouha SC | Club | Post an opportunity |
-| Mona Ibrahim | Admin | Admin |
+| Omar Hassan | Athlete | Overview (your workspace) |
+| Karim Adel | Scout | Overview |
+| Smouha SC | Club | Overview |
+| Mona Ibrahim | Admin | Admin review |
+
+Use the left-hand menu to move around: **Overview, Discover athletes, Opportunities, My shortlist, Messages, My profile, Post an opportunity**.
 
 ---
 
 ## 3. Guide for athletes
 
 ### 3.1 Build your profile
-Open **Build profile**. The **profile strength** bar shows how complete your profile is. Use the side list to jump to a section.
+Open **My profile**. The bar at the top shows how complete your profile is (for example, *Profile 86% complete*).
 
-1. **Basics:** position, level, current club, strong foot, height, jersey number, a short *About* text and your skills.
-2. **Statistics:** press **Add season** to add a new row at the top of the stats table, then fill in that season's numbers.
-3. **Videos:** upload match videos. Use **MP4 or MOV**, up to **100 MB each** and **5 videos** in total. The box shows how many slots you have left.
-4. **Visibility:** choose who can see your profile, **Everyone** or **Registered users**. Your email and phone number are **never** shown to anyone.
-5. Press **Save and view profile** to see your profile the way scouts see it.
+1. **Basic information:** full name, city, date of birth, primary sport, position, current level, current club or academy, strong foot, height and squad number.
+2. **About your game:** up to 500 characters on how you play.
+3. **Skills and strengths:** type a skill and press **Add skill**. Press **×** to remove one.
+4. **Season statistics:** press **Add season** to add a row, then fill in matches, goals, assists and minutes. **Remove season** deletes a row.
+5. **Profile visibility:** choose **Public**, **Registered users only** or **Private**. Your email and phone number are never shown on your public profile.
+6. Press **Save profile**. Use **Preview public profile** to see it the way scouts do.
+
+> **Videos:** match footage is shown on your public profile. In the prototype, video buttons open a demo preview; nothing is uploaded or streamed.
 
 > **Tip:** A complete profile with at least one match video is shown to more clubs, because some clubs only accept applicants who have a video.
 
 ### 3.2 Find and apply for opportunities
 1. Open **Opportunities**.
-2. Filter by type: **All, Trials, Contracts, Sponsorships, Camps**.
-3. Each card shows the type, the organization (with a ✓ badge if verified), the title, the place, the age range and the deadline.
-4. Press **Apply with profile**. Your profile is sent, and the button changes to **Applied**. You can apply only once to each opportunity.
-5. Follow your applications under **My applications**, where each shows a status such as *Sent* or *Viewed by club*.
+2. Filter by type: **All, Trial, Contract, Sponsorship, Camp**.
+3. Each card shows the organisation, title, place, type, sport, age range, positions and the **Apply by** date.
+4. Press **View and apply**, read the details, then press **Submit application**. The card then shows **Applied**. You can apply only once to each opportunity.
 
 ### 3.3 Messages and notifications
-1. Open **Messages**. Notifications at the top tell you, for example, when a club viewed your application or a scout shortlisted you.
-2. Pick a conversation on the left. Each contact shows their role and a verified badge.
-3. Type your reply and press **Send**. Empty messages are not sent.
+1. Open **Messages**. The number next to it shows unread conversations. The bell (**Notifications**) at the top shows updates.
+2. Pick a conversation on the left, or use **Search conversations**. Each contact shows their role.
+3. Type in **Write a message…** and press **Send**. Empty messages are not sent.
 
 ---
 
@@ -103,27 +106,25 @@ Open **Build profile**. The **profile strength** bar shows how complete your pro
 
 ### 4.1 Search for athletes
 1. Open **Discover athletes**.
-2. Search by name, club or skill, or use the filters: sport, position chips, age from–to, region, level, *Has match videos* and *Verified only*.
-3. The counter shows how many athletes match. If nobody matches, SportSphere suggests trying another position or a wider age range.
-4. Press **Clear all** to remove every filter.
-
-> **Prototype note:** in the current prototype, only the **position** filter changes the results.
+2. Search by name, club or location, or use the filters: **Position** (All, Winger, Striker, Midfielder, Goalkeeper, Centre-back), **Sport**, **Age range** and **Location**.
+3. The counter shows how many athletes match (for example, *7 results*).
+4. Press **Reset filters** to clear every filter.
 
 ### 4.2 Look at an athlete
-Press **View profile** on a result card to open the player card: jersey number, name, verified badge, position, club, age, city, strong foot, height, level and trial status, then season stats, achievements and skills.
+Press **View profile** on a result card to open the athlete profile: name, verified badge, position, age, city, club, availability, height, strong foot, squad number, current level, about text, skills, season statistics and match footage.
 
-- **Watch a video:** click it to open the player. Use play/pause and the progress bar, and press **Close** when done.
-- **Similar athletes** are suggested at the bottom of the profile.
-- **Report** the profile if something looks wrong, such as fake stats or copied videos.
+- **Watch a video:** click a video (for example *Season highlights*) to open a preview, then close it.
+- **Share profile** copies a link to the profile.
+- **Report this profile** if something looks wrong, such as fake stats or copied videos.
 
 ### 4.3 Shortlist and compare
-1. Press **Shortlist** on a result card or **Add to shortlist** on a profile. The button changes to **Shortlisted**, and the shortlist count in the menu goes up.
-2. Open **Shortlist** to compare your saved athletes side by side (position, age, matches and two main stats).
-3. Write a **private note** on any athlete. Only you can see it.
+1. Press **Shortlist** on a result card (it changes to **Saved**) or on a profile (it changes to **Shortlisted**).
+2. Open **My shortlist** to compare saved athletes in one table (position, age and city, goals, assists) plus a quick comparison.
+3. Type a private note in **Add a note…** next to any athlete. Notes are saved in your browser.
 4. Press **Remove** to take an athlete off the list.
 
 ### 4.4 Message athletes
-Press **Message** on a profile or in the shortlist. Your inbox opens with that athlete's conversation selected. From a conversation you can press **View profile** to go back to the athlete.
+Press **Message** on a profile to open your messages. Scouts use **Messages** in the menu, which opens the scout inbox. A reminder at the top of every thread says to keep communication on SportSphere and never move conversations off-platform with minors.
 
 ---
 
@@ -131,25 +132,24 @@ Press **Message** on a profile or in the shortlist. Your inbox opens with that a
 
 ### 5.1 Post an opportunity
 1. Open **Post an opportunity**.
-2. Choose the type (**Trial, Contract, Sponsorship, Camp**) and type a title. The **preview card** on the right updates as you type.
-3. Set the sport, location, minimum and maximum age, trial date, application deadline, positions and description.
-4. Optionally limit who can apply: **athletes with at least one match video**, or **verified athletes only**.
-5. Press **Publish opportunity**.
+2. Fill in **Opportunity title**, **Organisation**, **Opportunity type** (Trial, Contract, Sponsorship, Camp), **Sport**, **Location**, **Minimum age** and **Maximum age**, **Positions / eligibility**, **Application deadline** and **Description**.
+3. Under **Eligibility and safety**, tick both boxes: you represent the organisation, and you agree to communicate through SportSphere and follow safeguarding practices.
+4. Press **Publish opportunity**, or **Save draft** to finish later.
 
-### 5.2 Review applicants
-Your open posts list their applicants. Click an applicant to open their full profile, then shortlist them or message them as in [section 4](#4-guide-for-scouts-coaches-and-sponsors).
+### 5.2 Find and contact athletes
+Clubs use **Discover athletes**, **My shortlist** and **Messages** exactly as described in [section 4](#4-guide-for-scouts-coaches-and-sponsors).
 
 ---
 
 ## 6. Guide for administrators
 
-Open **Admin**. Three counters at the top show the verification requests waiting, the open reports and the under-18 accounts waiting for guardian approval.
+Open **Admin review**. Counters at the top show **Pending verification requests**, **Open reports** and **Approved in this session**.
 
 ### 6.1 Verify organizations
-On **Verification requests**, read the account, role, evidence and date, then press **Approve** or **Reject**. The row shows your decision and the counter drops. Only verified organizations can contact athletes.
+On the **Verification** tab, read the account, role, submission date and evidence (**View evidence**), then press **Approve** or **Reject**. The pending counter drops. Only verified organisations can contact athletes.
 
 ### 6.2 Handle reports
-On **Reported content**, read the reason, type and note, then choose:
+On the **Reports** tab, read the reason and note, then choose:
 - **Remove content**: for fake stats, copied videos or inappropriate content.
 - **Suspend account**: for serious or repeated problems, such as unwanted contact.
 - **Dismiss**: if the report is not valid.
@@ -171,20 +171,22 @@ The report shows the outcome and the open-reports counter drops.
 
 | Feature | In the prototype |
 |---|---|
-| Saving data | Nothing is saved. Reloading resets the screen. |
-| Accounts | Sign up and Log in do not create real accounts. Use the demo accounts. |
-| Videos | Upload and playback are simulated. |
-| Search filters | Only the position filter changes results. |
+| Saving data | Saved only in your browser. Another device or browser won't see it. |
+| Accounts | Accounts are not real and passwords are not checked. Use the demo accounts. |
+| Videos | Video buttons open a demo preview. Nothing is uploaded or streamed. |
+| Admin actions | Approve, Reject and report actions are demo only and change nothing. |
 | Data | All athletes, clubs and numbers are invented. |
+| Phones | The top menu (with Log in) is hidden on small screens. Use **Demo access** at the bottom of the home page. |
 
 ## 9. Troubleshooting and FAQ
 
 | Problem | What to do |
 |---|---|
 | The link asks me to sign in or says I have no access | The prototype owner must share it as "anyone with the link can view". Contact the project team. |
-| My shortlist or messages disappeared | You reloaded the page. In the prototype, data is kept only while the screen is open. |
-| The age or region filter does nothing | Expected in the prototype. Use the position chips. |
-| I can't press Apply again | You already applied. Each opportunity accepts one application per athlete. |
+| My shortlist or messages disappeared | You cleared your browser data or switched browser or device. The prototype stores everything in your browser only. |
+| I can't find Log in on my phone | Scroll to the bottom of the home page and tap **Demo access**. |
+| I can't apply again | You already applied. Each opportunity accepts one application per athlete. |
+| The apply pop-up is still showing on another page | Press **Close** or **Cancel**. This is a known prototype bug. |
 | My message didn't send | Make sure the box is not empty. |
 | The layout looks cramped on my phone | Turn the phone to landscape or use a larger screen, and tell the team which phone and browser you use. |
 

@@ -17,6 +17,8 @@ module.exports = defineConfig({
   projects: [
     { name: 'desktop-chrome', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile-phone', use: { ...devices['Pixel 7'] } },
-    { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } },
+    // Firefox is opt-in (FIREFOX=1): on GitHub's runners it sometimes cannot load
+    // the Vercel site at all, which makes CI flaky without saying anything about SportSphere.
+    ...(process.env.FIREFOX ? [{ name: 'desktop-firefox', use: { ...devices['Desktop Firefox'] } }] : []),
   ],
 });
