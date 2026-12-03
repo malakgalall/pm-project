@@ -3,10 +3,15 @@ name: E2E tests (prototype)
 on:
   push:
     branches: [main]
-    paths: ['tests/**', '.github/workflows/e2e-tests.yml']
+    paths: ['tests/**', 'prototype/**', '.github/workflows/e2e-tests.yml']
   pull_request:
   workflow_dispatch:        # run manually from the Actions tab
     inputs:
+      target:
+        description: 'What to test'
+        type: choice
+        options: [repo-code, live-site]
+        default: repo-code
       firefox:
         description: 'Also run in Firefox'
         type: boolean
@@ -18,21 +23,28 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: tests
+    env:
+      # Pushes and PRs test the code in prototype/; the daily run and the
+      # "live-site" option test the public deployment.
+      SPORTSPHERE_URL: ${{ (github.event_name == 'schedule' || inputs.target == 'live-site') && 'https://sportsphere-liard.vercel.app/' || 'http://localhost:8080/' }}
+      FIREFOX: ${{ inputs.firefox && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Serve prototype/ locally
+        if: startsWith(env.SPORTSPHERE_URL, 'http://localhost')
+        run: |
+          npx --yes http-server prototype -p 8080 -s -c-1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:8080/ >/dev/null && break; sleep 1; done
       - run: npm install
+        working-directory: tests
       - run: npx playwright install --with-deps chromium ${{ inputs.firefox && 'firefox' || '' }}
-      - name: Run Playwright tests against the live prototype
+        working-directory: tests
+      - name: Run Playwright tests
         run: npx playwright test
-        env:
-          SPORTSPHERE_URL: https://sportsphere-liard.vercel.app/
-          FIREFOX: ${{ inputs.firefox && '1' || '' }}
+        working-directory: tests
       - name: Upload test report (evidence)
         if: always()
         uses: actions/upload-artifact@v4
