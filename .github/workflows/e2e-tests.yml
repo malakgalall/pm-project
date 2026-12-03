@@ -10,7 +10,7 @@ on:
       target:
         description: 'What to test'
         type: choice
-        options: [repo-code, live-site]
+        options: [repo-code, github-pages, live-site]
         default: repo-code
       firefox:
         description: 'Also run in Firefox'
@@ -25,8 +25,8 @@ jobs:
     timeout-minutes: 20
     env:
       # Pushes and PRs test the code in prototype/; the daily run and the
-      # "live-site" option test the public deployment.
-      SPORTSPHERE_URL: ${{ (github.event_name == 'schedule' || inputs.target == 'live-site') && 'https://sportsphere-liard.vercel.app/' || 'http://localhost:8080/' }}
+      # "github-pages" option test the public deployment of the fixed code.
+      SPORTSPHERE_URL: ${{ inputs.target == 'live-site' && 'https://sportsphere-liard.vercel.app/' || (github.event_name == 'schedule' || inputs.target == 'github-pages') && 'https://malakgalall.github.io/pm-project/' || 'http://localhost:8080/' }}
       FIREFOX: ${{ inputs.firefox && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
