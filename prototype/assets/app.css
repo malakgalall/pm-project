@@ -52,6 +52,7 @@
 @media(max-width:680px){.public-header{position:relative}.menu-toggle{display:inline-flex;order:3}.public-header.nav-open .public-nav{display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:absolute;top:64px;left:0;right:0;padding:16px 17px;background:#fff;border-bottom:1px solid #e8ede9;z-index:20;margin:0}}
 
 /* Accessibility: WCAG AA contrast (BUG-21) */
-.avatar-dark,.top-user .avatar-dark,.avatar-purple{color:#fff}
+span.avatar.avatar-dark{color:#fff!important}
+span.avatar.avatar-purple{color:#4a2a86!important}
 /* Tablet header: use the menu button below 900px so the header never overflows (BUG-22) */
 @media(max-width:900px){.public-header{position:relative;gap:12px}.public-nav{display:none}.menu-toggle{display:inline-flex;order:3}.public-actions{margin-left:auto}.public-header.nav-open .public-nav{display:flex;flex-direction:column;align-items:flex-start;gap:14px;position:absolute;top:100%;left:0;right:0;padding:16px 17px;background:#fff;border-bottom:1px solid #e8ede9;z-index:20;margin:0}}
