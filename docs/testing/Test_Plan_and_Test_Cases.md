@@ -332,6 +332,7 @@ All 10 functional requirements and the guardian-approval NFR are covered by at l
 | Usability | Team check: 4/4 tasks completed, no problems reported. KLM-predicted times are well within targets (§8.1). Satisfaction rating not measured |
 | Browsers / devices | Chromium desktop, Chromium phone (Pixel 7), tablet width 768 px, Firefox desktop |
 | Public deployment | <https://malakgalall.github.io/pm-project/> (GitHub Pages, deployed from `prototype/`) |
+| **Live-site run** | [Run](https://github.com/malakgalall/pm-project/actions/runs/47143868611) against the public site: **217 checks passed, 0 failed** (Chrome desktop, phone, Firefox; 2 skipped by design). LCP 0.08–0.12 s. axe: 0 serious issues on all 12 page/browser scans |
 | Sign-off (QA Lead, PM, Supervisor) | Pending |
 
 **KPIs:** functional pass rate ≥ 95%: **met (100%)**. Open critical defects = 0: **met**. Responsive checks: **met** (phone, tablet and desktop). Usability satisfaction ≥ 4/5: **not measured** (team reported no problems, but no ratings were recorded).
