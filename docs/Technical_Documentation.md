@@ -18,7 +18,7 @@ The supervisor approved CR-01: deliver a **clickable prototype plus documentatio
 
 | Item | Status |
 |---|---|
-| Interactive prototype, 12 screens and 4 role journeys | **Delivered**: source in [`prototype/`](../prototype/), public copy at <https://sportsphere-liard.vercel.app/> |
+| Interactive prototype, 12 screens and 4 role journeys | **Delivered**: source in [`prototype/`](../prototype/), deployed at <https://malakgalall.github.io/pm-project/> (GitHub Pages) |
 | Sample data (athletes, clubs, opportunities, messages) | **Delivered**: invented, held in the page |
 | Backend API, database, authentication, file storage | **Proposed**: designed in this document and the SAD |
 
@@ -58,7 +58,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    B["User's browser"] -->|HTTPS| V["Vercel static hosting<br/>sportsphere-liard.vercel.app"]
+    B["User's browser"] -->|HTTPS| V["GitHub Pages static hosting<br/>malakgalall.github.io/pm-project"]
     V --> P["Single-page prototype<br/>screens + in-memory sample data"]
 ```
 
@@ -262,7 +262,7 @@ Errors: `400 EMPTY_MESSAGE`, `403 NOT_A_MEMBER`, `403 ORG_NOT_VERIFIED` (unverif
 | Layer | Delivered prototype | Recommended for the future build (to be confirmed by the team) |
 |---|---|---|
 | Frontend | Single-page web prototype | React or Next.js, responsive CSS |
-| Hosting | **Vercel** (`sportsphere-liard.vercel.app`) | Vercel (frontend) |
+| Hosting | **GitHub Pages** (`malakgalall.github.io/pm-project`, deployed by `.github/workflows/deploy-pages.yml`). The earlier Vercel copy runs the pre-fix version | Vercel or GitHub Pages (frontend) |
 | Backend | None | Node.js (Express/NestJS) or Django, as a modular monolith |
 | Database | None (in-memory sample data) | PostgreSQL |
 | File storage | None (simulated) | S3-compatible object storage for videos |
