@@ -1,11 +1,9 @@
 name: Deploy prototype to GitHub Pages
 
-# Publishes prototype/ as a public website. It only works after the repo owner
-# turns on Pages: Settings → Pages → Source: "GitHub Actions".
+# Publishes prototype/ as a public website. Manual on purpose:
+# 1) Settings → Pages → Source: "GitHub Actions"
+# 2) Actions → "Deploy prototype to GitHub Pages" → Run workflow
 on:
-  push:
-    branches: [main]
-    paths: ['prototype/**']
   workflow_dispatch:
 
 permissions:
