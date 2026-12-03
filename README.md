@@ -9,7 +9,7 @@
 
 A sports networking platform concept designed to connect athletes with clubs, coaches, scouts, and sponsors through one professional digital ecosystem.
 
-[**Explore the Interactive Prototype**](https://sportsphere-liard.vercel.app/)
+[**Explore the Interactive Prototype**](https://malakgalall.github.io/pm-project/)
 
 <br />
 
@@ -320,7 +320,7 @@ These documents provide additional context beyond the overview presented in this
 
 Explore the interactive prototype to understand the proposed interface, navigation, and user experience.
 
-[**Launch SportSphere Prototype →**](https://sportsphere-liard.vercel.app/)
+[**Launch SportSphere Prototype →**](https://malakgalall.github.io/pm-project/)
 
 </div>
 

@@ -6,7 +6,7 @@
 |---|---|
 | Deliverable | DEPI Guidelines §10 Final Presentation & Reports: User Manual |
 | Version / date | v1.0, 2 December 2026 |
-| Applies to | SportSphere interactive prototype: <https://sportsphere-liard.vercel.app/> |
+| Applies to | SportSphere interactive prototype: <https://malakgalall.github.io/pm-project/> |
 
 > **Read this first:** SportSphere is currently an **interactive prototype** that uses invented sample data. What you do (shortlists, applications, notes, messages) is saved **only in your own browser**. Nothing is sent to a server, and clearing your browser data resets it. Do not enter real personal information.
 
@@ -39,7 +39,7 @@ SportSphere connects **athletes** with **talent seekers** (clubs, coaches, scout
 ## 2. Getting started
 
 ### 2.1 Open SportSphere
-Go to <https://sportsphere-liard.vercel.app/> in Chrome, Edge, Firefox or Safari, on a phone, tablet or computer.
+Go to <https://malakgalall.github.io/pm-project/> in Chrome, Edge, Firefox or Safari, on a phone, tablet or computer.
 
 ### 2.2 The landing page
 - Read what SportSphere offers and look at the sample player card.

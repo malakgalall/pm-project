@@ -28,7 +28,7 @@ SPORTSPHERE_URL=https://your-preview-url.vercel.app npm test
 
 ## What is covered
 
-40 tests, each run in desktop Chrome and a phone view (Pixel 7), plus Firefox on demand.
+73 tests in two files (`sportsphere.spec.js` core journeys, `extended.spec.js` remaining cases plus keyboard, accessibility and performance), each run in desktop Chrome and a phone view (Pixel 7), plus Firefox on demand. That's 145 checks.
 
 | Group | Test cases automated |
 |---|---|
@@ -40,10 +40,12 @@ SPORTSPHERE_URL=https://your-preview-url.vercel.app npm test
 | T-05 Opportunities | TC-05-01, TC-05-03, TC-05-07, TC-05-09 |
 | T-09 Messaging | TC-09-03, TC-09-04, TC-09-08 |
 | T-10 Admin | TC-10-02, TC-10-05 |
-| T-12 Responsive | TC-12-01 (4 screens) |
+| T-12 Responsive / quality | TC-12-01, TC-12-02 (tablet), TC-12-05 (keyboard only), TC-12-06 (axe-core WCAG 2 AA), TC-12-07 (Largest Contentful Paint) |
+| Extended | TC-01-04 to TC-01-07, TC-02-01/02/05, TC-03-04, TC-04-01/02/04/08/09/11, TC-05-02/04/06, TC-09-01/02/05/07, TC-10-01/03/04 |
 
 Tests marked `knownDefect('BUG-xx')` check the documented behaviour and are expected to fail until that bug is fixed. CI stays green while the bug is reproduced, and turns red when it starts passing so the bug can be closed.
 
 ## Notes
+- Run against the public site: Actions → *E2E tests* → *Run workflow* → target **github-pages**.
 - Locators use the real labels of the live prototype (mapped on 3 Dec 2026). If the prototype's wording changes, update the locator; log a bug only if the *behaviour* is wrong.
 - Record each run's results in the Test Plan (§8 and §11). Save the HTML report or failure screenshots in `docs/testing/evidence/`.

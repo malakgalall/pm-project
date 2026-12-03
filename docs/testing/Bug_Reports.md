@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Deliverable | DEPI Guidelines §9 Testing & Quality Assurance: Bug Reports |
-| Version / date | v1.2, 3 December 2026 (BUG-13 to BUG-19 fixed and retested) |
+| Version / date | v1.3, 3 December 2026 (BUG-21 to BUG-23 found and fixed) |
 | Owner | QA / Testing Lead (log); Project Manager (review) |
 | Linked plan | [`Test_Plan_and_Test_Cases.md`](./Test_Plan_and_Test_Cases.md) |
 
@@ -37,6 +37,9 @@
 | BUG-18 | Athlete inbox lists other users' private conversations | Prototype · Messages | **High** (privacy) | **Fixed & retested 3 Dec** (each conversation is visible only to its two members) | Frontend Dev |
 | BUG-19 | Apply pop-up stays open after moving to another page | Prototype · Opportunities | Medium | **Fixed & retested 3 Dec** (dialogs close when the page changes) | Frontend Dev |
 | BUG-20 | Prototype Documentation uses labels and flows that differ from the real screens | Documentation | Medium | **Mitigated 3 Dec.** Addendum page added; wrong limitations corrected; screenshots still show an older design | UI/UX Designer |
+| BUG-21 | Text colour contrast below WCAG AA (grey labels, tabs, avatars) | Prototype · all pages | Medium | **Fixed & retested 3 Dec** (axe: 0 serious issues) | Frontend Dev |
+| BUG-22 | Header overflows sideways at tablet width (768 px) | Prototype · Landing (tablet) | Medium | **Fixed & retested 3 Dec** (menu button below 900 px) | Frontend Dev |
+| BUG-23 | A scout viewing Omar's profile sees Edit profile instead of Message | Prototype · Athlete profile | High | **Fixed & retested 3 Dec** (only the owner can edit) | Frontend Dev |
 
 ---
 
@@ -181,7 +184,28 @@ Found by running `tests/e2e/sportsphere.spec.js` in GitHub Actions against <http
 
 ---
 
-## Template for new defects (BUG-21 onward)
+## Defects found by the extended tests (3 Dec 2026)
+
+### BUG-21 · Text colour contrast below WCAG AA
+- **Test case:** TC-12-06 (axe-core accessibility scan) · **Found:** 4 pages × 2 devices, all "serious"
+- **Actual:** grey text was slightly too light for its background. Examples: menu captions 2.67:1, tab labels 4.46:1, "Athlete workspace" 4.33:1, dark avatar initials 2.5:1. WCAG AA needs at least 4.5:1.
+- **Fix:** muted text `#64736c` → `#56635c` (5.5–6.3:1), menu captions `#95a199` → `#66736b` (4.97:1), and avatar initials in white or dark purple.
+- **Severity:** Medium · **Status:** **Fixed and retested.** axe reports 0 critical, 0 serious and 0 moderate issues ([run](https://github.com/malakgalall/pm-project/actions/runs/47136778848)).
+
+### BUG-22 · Header overflows sideways at tablet width
+- **Test case:** TC-12-02 · **Actual:** at 768 px the home page was 31 px wider than the screen, because the full header links did not fit.
+- **Fix:** below 900 px the header links move into the menu button (the same one added for phones in BUG-17).
+- **Severity:** Medium · **Status:** **Fixed and retested** on 6 screens at 768 px.
+
+### BUG-23 · Scout sees Edit profile on another athlete's profile
+- **Test case:** TC-04-02 / TC-09-05 · **Steps:** log in as Karim Adel (Scout) → open Omar Hassan's profile.
+- **Expected:** a **Message** button. **Actual:** an **Edit profile** link, because the check only looked at *which* profile was open, not *who* was viewing it.
+- **Fix:** `isOwn` now also requires the viewer to be Omar.
+- **Severity:** High (ownership) · **Status:** **Fixed and retested.**
+
+---
+
+## Template for new defects (BUG-24 onward)
 
 ```
 ### BUG-XX · <short title>
