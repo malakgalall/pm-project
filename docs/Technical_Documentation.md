@@ -18,7 +18,7 @@ The supervisor approved CR-01: deliver a **clickable prototype plus documentatio
 
 | Item | Status |
 |---|---|
-| Interactive prototype, 12 screens and 4 role journeys | **Delivered**: <https://sportsphere-liard.vercel.app/> |
+| Interactive prototype, 12 screens and 4 role journeys | **Delivered**: source in [`prototype/`](../prototype/), public copy at <https://sportsphere-liard.vercel.app/> |
 | Sample data (athletes, clubs, opportunities, messages) | **Delivered**: invented, held in the page |
 | Backend API, database, authentication, file storage | **Proposed**: designed in this document and the SAD |
 
@@ -64,7 +64,20 @@ flowchart LR
 
 The prototype has no server logic. It uses hash routes (`#/login`, `#/dashboard`, `#/discover`, `#/opportunities`, `#/post-opportunity`, `#/edit-profile`, `#/athlete-profile`, `#/shortlist`, `#/messages`, `#/scout-messages`, `#/admin`). State such as shortlists, notes and applications is kept in the browser's local storage, so it survives a reload but is never shared between devices.
 
-### 2.3 Modules and responsibilities
+### 2.3 Prototype source code (delivered)
+
+| File | Purpose |
+|---|---|
+| `prototype/index.html` | Single page that loads the app |
+| `prototype/assets/app.js` | All screens, sample data, routing (`#/…`), role rules and interactions (vanilla JavaScript, no framework) |
+| `prototype/assets/app.css` | Styles, including phone and tablet layouts |
+| `prototype/netlify.toml`, `_redirects` | Static hosting settings |
+
+**Role rules (`app.js`):** `startRoute()` picks each role's first screen, `canPost()` limits posting to organisations and admins, and `allowed(route)` blocks Admin review for non-admins. Conversations store their two `members`, and `myConversations()` shows a user only their own.
+
+**Run locally:** `npx http-server prototype -p 8080`, then open <http://localhost:8080>. No build step is needed.
+
+### 2.4 Modules and responsibilities
 
 | Module | Responsibilities | Screens | Requirements |
 |---|---|---|---|
@@ -75,7 +88,7 @@ The prototype has no server logic. It uses hash routes (`#/login`, `#/dashboard`
 | Messaging | Conversations between athletes and talent seekers, notifications | 10–11 | REQ-07 |
 | Admin | Verify organizations, act on reports, record audit trail | 12 | REQ-09 |
 
-### 2.4 Security and privacy design
+### 2.5 Security and privacy design
 - Authorization is enforced **on the server** (role and resource ownership), not only by hiding buttons. For example, a club may edit only its own opportunities.
 - Passwords are stored as salted hashes (e.g. bcrypt or Argon2), never in plaintext. HTTPS is used everywhere.
 - **Under-18 profiles are private by default**, and the account needs guardian approval. Exact date of birth is avoided where an age band is enough.
@@ -289,9 +302,8 @@ Secrets are never committed. An `.env.example` with placeholders only is provide
 | Limitation | Reference |
 |---|---|
 | No backend: data is kept only in the browser's local storage, not shared between devices | (BUG-02 closed: data does persist per browser) |
-| Every role can open Admin review; menu items are not filtered by role | BUG-13 |
-| Athlete inbox shows other users' conversations | BUG-18 |
 | Video upload and playback simulated | BUG-03 |
 | No real accounts, lockout or password reset | BUG-04 |
 | Performance, security and uptime NFRs cannot be measured without a live system | Test Plan §9 |
+| Role checks run in the browser only. A real build must enforce them on the server (NFR-05) | Design §2.4 |
 | Health & Performance Professional role designed but not in the prototype | BUG-08 |

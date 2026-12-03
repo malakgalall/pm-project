@@ -45,31 +45,33 @@ Go to <https://sportsphere-liard.vercel.app/> in Chrome, Edge, Firefox or Safari
 - Read what SportSphere offers and look at the sample player card.
 - **Choose a role card** (Athletes, Coaches, Clubs, Scouts or Sponsors) to sign up.
 - Press **Explore athletes** to go straight to athlete search.
-- Press **Log in** (top right) if you already have an account. On a phone, use **Demo access** at the bottom of the page.
+- Press **Log in** (top right) if you already have an account. On a phone, tap the **menu** button (☰) for the other links.
 
 ### 2.3 Create an account
 1. Under **I'm joining as**, pick your role: Athlete, Coach, Club, Scout or Sponsor. The selected card is highlighted.
-2. Fill in full name, email address, password (at least 6 characters), city, primary sport and date of birth.
-   - **If you are under 18**, a **Parent / guardian email** field appears. A parent or guardian must be involved.
-   - **Clubs and sponsors:** the SportSphere team verifies organisations before they can contact athletes.
+2. Fill in full name, email address, password (at least 6 characters), city and primary sport. The rest of the form depends on your role:
+   - **Athletes:** date of birth. **If you are under 18**, a **Parent / guardian email** field appears, and a parent or guardian must be involved.
+   - **Clubs and sponsors:** **Organisation name**. The SportSphere team verifies organisations before they can contact athletes.
+   - **Coaches and scouts:** club or agency (optional).
 3. Tick the demo terms box and press **Create account**.
 
 ### 2.4 Log in
 1. Enter your email address and password and press **Log in**.
 2. If the email is not in a valid format (for example, it is missing an @), the browser points it out and you stay on the Log in screen.
 3. Use **Forgot password?** if needed, and tick **Remember me** on your own device.
+4. For your security, an account is locked for **15 minutes after 5 failed attempts**.
 
 ### 2.5 Try it with a demo account
 On the Log in screen, under **Explore with a demo account**, click a sample user. No password is needed.
 
 | Demo account | Role | Opens on |
 |---|---|---|
-| Omar Hassan | Athlete | Overview (your workspace) |
-| Karim Adel | Scout | Overview |
-| Smouha SC | Club | Overview |
+| Omar Hassan | Athlete | Opportunities |
+| Karim Adel | Scout | Discover athletes |
+| Smouha SC | Club | Post an opportunity |
 | Mona Ibrahim | Admin | Admin review |
 
-Use the left-hand menu to move around: **Overview, Discover athletes, Opportunities, My shortlist, Messages, My profile, Post an opportunity**.
+Use the left-hand menu to move around: **Overview, Discover athletes, Opportunities, My shortlist, Messages, My profile**. Clubs, coaches, scouts and sponsors also see **Post an opportunity**; only admins see **Admin review**.
 
 ---
 
@@ -96,7 +98,7 @@ Open **My profile**. The bar at the top shows how complete your profile is (for 
 4. Press **View and apply**, read the details, then press **Submit application**. The card then shows **Applied**. You can apply only once to each opportunity.
 
 ### 3.3 Messages and notifications
-1. Open **Messages**. The number next to it shows unread conversations. The bell (**Notifications**) at the top shows updates.
+1. Open **Messages**. You only ever see your own conversations. The number next to it shows how many you have. The bell (**Notifications**) at the top shows updates.
 2. Pick a conversation on the left, or use **Search conversations**. Each contact shows their role.
 3. Type in **Write a message…** and press **Send**. Empty messages are not sent.
 
@@ -143,7 +145,7 @@ Clubs use **Discover athletes**, **My shortlist** and **Messages** exactly as de
 
 ## 6. Guide for administrators
 
-Open **Admin review**. Counters at the top show **Pending verification requests**, **Open reports** and **Approved in this session**.
+Open **Admin review** (admins only; other roles see an *Access restricted* page). Counters at the top show **Pending verification requests**, **Open reports** and **Approved in this session**.
 
 ### 6.1 Verify organizations
 On the **Verification** tab, read the account, role, submission date and evidence (**View evidence**), then press **Approve** or **Reject**. The pending counter drops. Only verified organisations can contact athletes.
@@ -176,7 +178,6 @@ The report shows the outcome and the open-reports counter drops.
 | Videos | Video buttons open a demo preview. Nothing is uploaded or streamed. |
 | Admin actions | Approve, Reject and report actions are demo only and change nothing. |
 | Data | All athletes, clubs and numbers are invented. |
-| Phones | The top menu (with Log in) is hidden on small screens. Use **Demo access** at the bottom of the home page. |
 
 ## 9. Troubleshooting and FAQ
 
@@ -184,9 +185,8 @@ The report shows the outcome and the open-reports counter drops.
 |---|---|
 | The link asks me to sign in or says I have no access | The prototype owner must share it as "anyone with the link can view". Contact the project team. |
 | My shortlist or messages disappeared | You cleared your browser data or switched browser or device. The prototype stores everything in your browser only. |
-| I can't find Log in on my phone | Scroll to the bottom of the home page and tap **Demo access**. |
+| I can't see Post an opportunity or Admin review | They are only shown to roles that can use them (organisations and admins). |
 | I can't apply again | You already applied. Each opportunity accepts one application per athlete. |
-| The apply pop-up is still showing on another page | Press **Close** or **Cancel**. This is a known prototype bug. |
 | My message didn't send | Make sure the box is not empty. |
 | The layout looks cramped on my phone | Turn the phone to landscape or use a larger screen, and tell the team which phone and browser you use. |
 

@@ -4,10 +4,10 @@
 |---|---|
 | Project | SportSphere — Integrated Sports Networking and Talent Development Platform |
 | Deliverable | DEPI Guidelines §9 Testing & Quality Assurance: Test Plan and Test Cases |
-| Version / date | v1.1, 3 December 2026 (automated results recorded) |
+| Version / date | v1.2, 3 December 2026 (defects fixed and retested) |
 | Project Manager | Sara Abdulwahab |
 | Test owner | QA / Testing Lead |
-| System under test | Interactive prototype: <https://sportsphere-liard.vercel.app/> |
+| System under test | Interactive prototype: source in `prototype/` (tested in CI); public copy at <https://sportsphere-liard.vercel.app/> |
 | Status | **Automated cases executed on 3 Dec 2026 in GitHub Actions ([run](https://github.com/malakgalall/pm-project/actions/runs/46998834787)). Manual cases (usability, accessibility, visual) still to run.** |
 
 > **Integrity rule (from the Project Management Plan §10.4):** No test may be marked *Pass* until it has been executed and evidence has been recorded. Cases marked Pass/Fail below were executed by the automated suite; every other case stays **Not run** until a tester runs it.
@@ -117,23 +117,23 @@ Any target that is not met is reported with its actual value and an explanation.
 |---|---|---|---|---|---|---|
 | TC-00-01 | Landing content shows | Open the prototype URL | Promise text and sample player card (Omar Hassan, #7, 14 goals, 9 assists, 26 matches) are visible | Spotlight card shows Omar Hassan, #7, 14 goals, 9 assists, 26 matches | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-00-02 | Role card opens Sign up | Click each of the 5 role cards (Athletes, Coaches, Clubs, Scouts, Sponsors) in turn | Sign up opens every time | All 5 role cards open Sign up | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
-| TC-00-03 | Log in link | Press **Log in** | Log in screen opens | Desktop: Log in opens. Phone: no Log in link or menu in the header | Fail (phone): BUG-17 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-00-03 | Log in link | Press **Log in** | Log in screen opens | Log in opens on desktop and phone; phone menu button added | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 | TC-00-04 | Talent shortcut | Press **Explore athletes** | Discover athletes opens | Button is labelled **Explore athletes**; it opens Discover athletes | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 
 ### T-01 · Sign up and Log in (Screens 2–3, US-02 to US-04, REQ-01, NFR-02, NFR-03)
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-01-01 | Role changes the form | On Sign up, select each role in turn | Selected card turns orange; form shows only that role's fields | Selected card is highlighted, but the form fields do not change by role | Fail: BUG-14 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-01 | Role changes the form | On Sign up, select each role in turn | Selected card turns orange; form shows only that role's fields | Selected card highlighted and form changes by role | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 | TC-01-02 | Athlete fields | Select **Athlete** | Main sport, date of birth and parent/guardian email fields are shown | Parent / guardian email field appears for an under-18 date of birth | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
-| TC-01-03 | Organization fields | Select **Club**, then **Sponsor** | Organization name field and a note that organizations are verified are shown | No organisation field for Club or Sponsor | Fail: BUG-14 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-03 | Organization fields | Select **Club**, then **Sponsor** | Organization name field and a note that organizations are verified are shown | Organisation name field shown for Club and Sponsor | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 | TC-01-04 | Athlete lands on profile builder | Choose Athlete, complete the form, press **Create account** | Build profile (Screen 4) opens | | Not run | |
 | TC-01-05 | Club lands on posting | Choose Club, press **Create account** | Post an opportunity (Screen 9) opens | | Not run | |
 | TC-01-06 | Coach/scout/sponsor land on discovery | Repeat for Coach, Scout, Sponsor | Discover athletes (Screen 6) opens for each | | Not run | |
 | TC-01-07 | Valid log in | On Log in, enter `omar@example.com` and any password, press **Log in** | The account's home screen opens | | Not run | |
 | TC-01-08 | Invalid email (negative) | Enter `omar-at-example` and press **Log in** | Error under the form explains the expected email format; screen does not change | Browser blocks the form and explains the missing @; user stays on Log in | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
-| TC-01-09 | Lockout message | Inspect Log in screen | Text states the account locks for 15 minutes after 5 wrong attempts | No lockout text on the screen | Fail: BUG-16 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
-| TC-01-10 | Test accounts | Open the prototype as each of the 4 test accounts | Each opens on its listed start screen (§5.1) | Mona opens Admin review; Omar, Karim and Smouha SC all open Overview | Fail: BUG-15 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-01-09 | Lockout message | Inspect Log in screen | Text states the account locks for 15 minutes after 5 wrong attempts | Lockout rule shown under the form | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
+| TC-01-10 | Test accounts | Open the prototype as each of the 4 test accounts | Each opens on its listed start screen (§5.1) | Omar → Opportunities, Karim → Discover, Smouha SC → Post an opportunity, Mona → Admin review | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 
 ### T-02 · Build athlete profile (Screen 4, US-05 to US-07, REQ-02 to REQ-04)
 
@@ -185,7 +185,7 @@ Any target that is not met is reported with its actual value and an explanation.
 | TC-05-07 | Publish | Complete the form, press **Publish opportunity** | Opportunity list opens | Published opportunity appears in the list | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-05-08 | Applicants | On Post an opportunity, open an applicant | That athlete's profile opens | | Not run | |
 
-| TC-05-09 | Pop-up closes on navigation (negative) | Open **View and apply**, then click another menu item | Pop-up closes | Pop-up stays on top of the next page | Fail: BUG-19 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-05-09 | Pop-up closes on navigation (negative) | Open **View and apply**, then click another menu item | Pop-up closes | Pop-up closes when another page opens | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 
 ### T-09 · Messaging and notifications (Screens 10–11, US-18 to US-20, REQ-07)
 
@@ -199,7 +199,7 @@ Any target that is not met is reported with its actual value and an explanation.
 | TC-09-06 | View profile from thread | In a thread with an athlete, press **View profile** | That athlete's profile opens | | Not run | |
 | TC-09-07 | Safety reminder | Open Scout messages | Reminder says to keep contact on SportSphere and never ask an under-18 athlete for a phone number | | Not run | |
 
-| TC-09-08 | Inbox privacy (negative) | Open Messages as Omar | Only Omar's own conversations | Also lists Karim↔Youssef and Smouha SC↔Karim | Fail: BUG-18 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-09-08 | Inbox privacy (negative) | Open Messages as Omar | Only Omar's own conversations | Omar sees only his conversation with Karim | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 
 ### T-10 · Admin: verification and moderation (Screen 12, US-21, US-22, REQ-09)
 
@@ -210,7 +210,7 @@ Any target that is not met is reported with its actual value and an explanation.
 | TC-10-03 | Reject verification | Press **Reject** on another request | Row shows the rejection; counter drops by 1 | | Not run | |
 | TC-10-04 | Act on report | Choose **Remove content**, **Suspend account** or **Dismiss** on an open report | Report shows that outcome; open-reports counter drops by 1 | | Not run | |
 
-| TC-10-05 | Admin access control (negative) | As Omar (Athlete), look for Admin review and open it | Not visible; access blocked | Visible in the menu; Approve works | Fail: BUG-13 | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-10-05 | Admin access control (negative) | As Omar (Athlete), look for Admin review and open it | Not visible; access blocked | Admin review hidden from the menu; direct link shows Access restricted | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · repo code · Chrome + phone · 3 Dec |
 
 ### T-11 · Profile visibility and privacy (Screen 4, US-08, REQ-10)
 
@@ -291,15 +291,13 @@ All 10 functional requirements and the guardian-approval NFR are covered by at l
 |---|---|
 | Test cases planned | 67 (63 original + 4 added during execution: TC-04-13, TC-05-09, TC-09-08, TC-10-05) |
 | Executed | 33 (automated, GitHub Actions) |
-| Passed | 25 |
-| Failed | 8 (BUG-13, 14, 15, 16, 17, 18, 19). Each has a reproducing test |
+| First run (live site, before fixes) | 25 passed, 8 failed (75.8%). Failures logged as BUG-13 to BUG-19 |
+| **Retest after fixes (repo code)** | **33 passed, 0 failed (100%)** · [run](https://github.com/malakgalall/pm-project/actions/runs/47001831768) · 80/80 checks across Chrome and phone |
 | Blocked | 0 |
 | Not run yet | 34 (manual: usability, accessibility, visual layout, remaining screens) |
-| **Pass rate (passed ÷ executed)** | **75.8%**, below the 95% KPI target |
-| Open critical defects | 0 Critical · **3 High** (BUG-13 admin access, BUG-14 sign-up form, BUG-18 inbox privacy) |
+| Open defects | 0 Critical · 0 High · 0 Medium in the prototype. Remaining open items are documentation (BUG-07, BUG-08, BUG-20 screenshots) |
 | Usability participants / average rating | Not run yet |
-| Browsers tested | Chromium (desktop), Chromium phone emulation (Pixel 7), Firefox (desktop) |
-| Executed by / dates | Automated suite in GitHub Actions, 3 Dec 2026. [Final green run](https://github.com/malakgalall/pm-project/actions/runs/46998834787): 80/80 checks behave as recorded |
+| Browsers tested | Chromium (desktop), Chromium phone emulation (Pixel 7), Firefox (desktop, first run) |
 | Sign-off (QA Lead, PM, Supervisor) | Pending |
 
-**Reading the result.** The pass-rate KPI is not met. This is reported as measured, not rounded up (PMP §10.3). All 8 failures are prototype behaviour that differs from the documented acceptance criteria. None blocks a role's main journey, but three are High because they touch access control or privacy. Fixing BUG-13, BUG-14 and BUG-18 and re-running CI would raise the pass rate to 28/33 (84.8%).
+**Reading the result.** The automated pass-rate KPI (≥ 95%) is met for the code in this repo after the fixes: 100% of executed cases. The public Vercel deployment still runs the earlier version until it is redeployed from `prototype/`. The daily CI run checks the live site and will show the same 100% once it is updated. The manual cases still need to be run before the overall test KPI can be claimed.
