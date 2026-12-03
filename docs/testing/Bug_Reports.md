@@ -21,12 +21,12 @@
 | BUG-02 | Shortlists, applications and messages reset on reload | Prototype · all screens | Medium | **Closed: not reproduced.** Data persists in the browser (TC-04-13 passes); Prototype Documentation must be corrected | UI/UX Designer |
 | BUG-03 | Video upload and player are simulated | Prototype · Build profile / Profile | Medium | Accepted limitation (CR-01) | — |
 | BUG-04 | Sign up and Log in do not create or check real accounts; any email and password logs in | Prototype · Screens 2–3 | Medium | Accepted limitation (CR-01) | — |
-| BUG-05 | Screenshot placeholders never replaced in the Prototype Documentation | Documentation | High | Open | UI/UX Designer |
-| BUG-06 | Test IDs T-09 and T-10 mean different things in two documents | Documentation | Medium | Fixed in Test Plan v1.0; PMP update open | PM |
+| BUG-05 | Screenshot placeholders never replaced in the Prototype Documentation | Documentation | High | **Fixed 3 Dec.** Leftover placeholder lines removed (screenshots were already in the PDF) | PM |
+| BUG-06 | Test IDs T-09 and T-10 mean different things in two documents | Documentation | Medium | **Fixed 3 Dec.** PMP §10.4 renumbered (T-09 to T-13) with results | PM |
 | BUG-07 | Three different requirement-ID schemes across the documents | Documentation | Medium | Open | Business Analyst |
 | BUG-08 | User roles in the design do not match the prototype | Documentation / scope | Medium | Open | PM, Business Analyst |
 | BUG-09 | Plan schedule ends after the DEPI deadline; deliverable numbers clash | Project management | High | Change request CR-05 raised; awaiting supervisor | PM |
-| BUG-10 | Supervisor shown as "To be confirmed" in the SAD | Documentation | Low | Open | PM |
+| BUG-10 | Supervisor shown as "To be confirmed" in the SAD | Documentation | Low | **Fixed 3 Dec.** Name added on the cover, document control and stakeholder table | PM |
 | BUG-11 | README banner alt text is a WhatsApp file name; stray `</div>` | Repository | Low | Fixed (README updated 2 Dec); retest on GitHub | PM |
 | BUG-12 | Prototype link may still be private | Delivery | Critical until verified | **Closed.** Link is public: CI opened it without signing in | PM |
 | BUG-13 | Every role can open Admin review and approve verifications | Prototype · Admin / navigation | **High** | Open | Frontend Dev |
@@ -36,7 +36,7 @@
 | BUG-17 | On phones the header menu (Log in, Discover, Opportunities) is hidden with no menu button | Prototype · Landing (mobile) | Medium | Open | Frontend Dev |
 | BUG-18 | Athlete inbox lists other users' private conversations | Prototype · Messages | **High** (privacy) | Open | Frontend Dev |
 | BUG-19 | Apply pop-up stays open after moving to another page | Prototype · Opportunities | Medium | Open | Frontend Dev |
-| BUG-20 | Prototype Documentation uses labels and flows that differ from the real screens | Documentation | Medium | Open | UI/UX Designer |
+| BUG-20 | Prototype Documentation uses labels and flows that differ from the real screens | Documentation | Medium | **Mitigated 3 Dec.** Addendum page added; wrong limitations corrected; screenshots still show an older design | UI/UX Designer |
 
 ---
 
@@ -73,13 +73,12 @@
 - **Expected:** Each screen section shows the screenshot of that screen.
 - **Actual:** Every section contains the placeholder text *"Screenshot: insert prototype/screens/0X_Name.png here."* (12 occurrences, pages 3–20).
 - **Impact:** Looks unfinished to the assessor at final submission.
-- **Severity:** High (submission quality) · **Status:** Open
-- **Fix:** Capture the 12 screenshots, insert them, delete the placeholder lines and re-export the PDF.
+- **Severity:** High (submission quality) · **Status:** **Fixed, 3 Dec 2026.** The screenshots were already embedded. The 12 leftover placeholder lines were removed from the PDF. Note: the screenshots show an earlier design than the live site (see BUG-20).
 
 ### BUG-06 · Test IDs T-09 and T-10 mean different things in two documents
 - **Area:** Prototype Documentation (Traceability) vs Project Management Plan §10.4
 - **Actual:** In the Prototype Documentation, T-09 = messaging, T-10 = admin verification and T-11 = profile visibility. In the PMP, T-09 = responsive/browser check and T-10 = security/privacy/backup review. The Prototype Documentation says T-09 to T-11 "must also be added to Section 10 of the project management plan", but this was not done.
-- **Severity:** Medium · **Status:** The Test Plan v1.0 uses the Prototype Documentation's IDs and moves the responsive checks to T-12. **Still open:** update PMP §10.4 to match.
+- **Severity:** Medium · **Status:** **Fixed, 3 Dec 2026.** PMP §10.4 now uses T-09 messaging, T-10 admin verification, T-11 visibility, T-12 responsive and T-13 security review, each with its execution result.
 
 ### BUG-07 · Three different requirement-ID schemes across the documents
 - **Area:** SAD (FR-01 to FR-18, NFR-01 to NFR-15), PMP (FR-01 to FR-19, NFR-01 to NFR-13), Prototype Documentation (REQ-01 to REQ-10, NFR-01 to NFR-05)
@@ -103,7 +102,7 @@
 ### BUG-10 · Supervisor shown as "To be confirmed" in the SAD
 - **Area:** SAD cover page and Document Control
 - **Actual:** The supervisor is "To be confirmed", while the PMP names Eng./Dr. Yasmain ElSharakwy.
-- **Severity:** Low · **Status:** Open · **Fix:** Update the SAD cover and re-export.
+- **Severity:** Low · **Status:** **Fixed, 3 Dec 2026.** The supervisor's name now appears on the SAD cover, in Document Control ("approval pending") and in the stakeholder table.
 
 ### BUG-11 · README banner alt text is a WhatsApp file name; stray `</div>`
 - **Area:** `README.md` line 1 and the end of the header block
@@ -178,7 +177,7 @@ Found by running `tests/e2e/sportsphere.spec.js` in GitHub Actions against <http
 ### BUG-20 · Prototype Documentation does not match the real screens
 - **Area:** *SportSphere – Prototype Documentation.pdf*
 - **Differences found:** *I'm looking for talent* → really **Explore athletes**. *Apply with profile* → **View and apply** then **Submit application**. *Trials/Contracts/Sponsorships/Camps* → **Trial/Contract/Sponsorship/Camp**. *Clear all* → **Reset filters**. Visibility *Everyone / Registered users* → **Public / Registered users only / Private**. *Shortlisted* on result cards → **Saved**. There is no *preview card* on Post an opportunity and no *My applications* list. Demo start screens differ (BUG-15). *Known limitations* wrongly says data resets on reload and that only the position filter works (BUG-01, BUG-02).
-- **Severity:** Medium · **Status:** Open. The **User Manual has already been corrected** to the real screens.
+- **Severity:** Medium · **Status:** **Mitigated, 3 Dec 2026.** An addendum page listing every difference was added to the PDF, the two wrong *Known limitations* bullets were corrected, and the User Manual uses the real labels. **Still open:** retake the screenshots from the live site, which has been restyled since they were captured.
 
 ---
 
