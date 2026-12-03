@@ -6,10 +6,9 @@
  * docs/testing/Test_Plan_and_Test_Cases.md. Locators use the real labels of the
  * live prototype (mapped in CI on 3 Dec 2026).
  *
- * Tests wrapped in `knownDefect(...)` assert the DOCUMENTED behaviour and are
- * expected to fail until the linked bug (docs/testing/Bug_Reports.md) is fixed.
- * Playwright reports them as "expected failure"; if one starts passing, CI
- * turns red so the bug can be closed.
+ * `knownDefect('BUG-xx')` marks a test as an expected failure while a logged bug
+ * is open. BUG-13 to BUG-19 were fixed on 3 Dec 2026, so no test uses it now;
+ * the helper is kept for future defects.
  *
  * Every test gets a fresh browser context, so data the prototype keeps in
  * localStorage never leaks between tests.
@@ -53,8 +52,7 @@ test.describe('T-00 Landing page', () => {
     });
   }
 
-  test('TC-00-03 Log in link in the header opens Log in', async ({ page, isMobile }) => {
-    if (isMobile) knownDefect('BUG-17 (no Log in link or menu on phones)');
+  test('TC-00-03 Log in link in the header opens Log in', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Log in', exact: true }).click({ timeout: 5000 });
     await expect(page).toHaveURL(/#\/login/);
@@ -84,7 +82,6 @@ test.describe('T-01 Sign up and Log in', () => {
   });
 
   test('TC-01-03 club sign-up asks for an organisation name', async ({ page }) => {
-    knownDefect('BUG-14 (same form for every role)');
     await page.goto('/#/signup');
     await page.getByRole('button', { name: /^Club/ }).click();
     await expect(page.getByLabel(/organi[sz]ation/i)).toBeVisible({ timeout: 3000 });
@@ -101,7 +98,6 @@ test.describe('T-01 Sign up and Log in', () => {
   });
 
   test('TC-01-09 lockout rule (15 minutes after 5 attempts) is stated', async ({ page }) => {
-    knownDefect('BUG-16 (lockout rule not shown)');
     await page.goto('/#/login');
     await expect(page.getByText(/15 minutes/i)).toBeVisible({ timeout: 3000 });
   });
@@ -112,7 +108,6 @@ test.describe('T-01 Sign up and Log in', () => {
   });
 
   test('TC-01-10b athlete demo account opens Opportunities', async ({ page }) => {
-    knownDefect('BUG-15 (all non-admin demo accounts open Overview)');
     await demo(page, 'Omar Hassan');
     await expect(page).toHaveURL(/#\/opportunities/, { timeout: 3000 });
   });
@@ -256,7 +251,6 @@ test.describe('T-05 Opportunities', () => {
   });
 
   test('TC-05-09 application pop-up closes when leaving the page', async ({ page }) => {
-    knownDefect('BUG-19 (apply pop-up stays open on other pages)');
     await demo(page, 'Omar Hassan');
     await page.goto('/#/opportunities');
     await page.getByRole('button', { name: 'View and apply' }).first().click();
@@ -305,7 +299,6 @@ test.describe('T-09 Messaging', () => {
   });
 
   test('TC-09-08 athlete inbox shows only the athlete’s own conversations', async ({ page }) => {
-    knownDefect('BUG-18 (athlete inbox lists other users’ conversations)');
     await demo(page, 'Omar Hassan');
     await page.goto('/#/messages');
     await expect(page.getByText('Hi Youssef, are you available for a trial')).toHaveCount(0, { timeout: 3000 });
@@ -323,7 +316,6 @@ test.describe('T-10 Admin', () => {
   });
 
   test('TC-10-05 an athlete cannot open Admin review', async ({ page }) => {
-    knownDefect('BUG-13 (every role can open Admin review)');
     await demo(page, 'Omar Hassan');
     await expect(page.getByRole('link', { name: 'Admin review' })).toHaveCount(0, { timeout: 3000 });
     await page.goto('/#/admin');

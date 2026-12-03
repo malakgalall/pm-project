@@ -274,6 +274,23 @@ The following capabilities should be treated as proposed platform functionality 
 
 ---
 
+## Source Code & Running Locally
+
+The prototype source is in [`prototype/`](./prototype/). It is a static web app (HTML, CSS and vanilla JavaScript) with no build step.
+
+```bash
+# Requirements: Node.js 18+ (only for the local web server and tests)
+npx http-server prototype -p 8080   # then open http://localhost:8080
+```
+
+To try each role, open **Log in** and choose a demo account: Omar Hassan (Athlete), Karim Adel (Scout), Smouha SC (Club) or Mona Ibrahim (Admin).
+
+**Tests:** see [`tests/README.md`](./tests/README.md). GitHub Actions runs the end-to-end suite on every change.
+
+**Deploy:** drag the `prototype/` folder onto [Netlify Drop](https://app.netlify.com/drop) or Vercel, or turn on GitHub Pages (Settings → Pages → Source: GitHub Actions) to use the included workflow.
+
+---
+
 ## Project Documentation
 
 The repository contains the supporting documentation produced for the project.
