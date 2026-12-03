@@ -326,7 +326,7 @@ All 10 functional requirements and the guardian-approval NFR are covered by at l
 | Executed | **62** (61 automated in GitHub Actions + 1 usability session with 3 participants) |
 | Passed | **62 of 62 (100%)** on the current code ([run](https://github.com/malakgalall/pm-project/actions/runs/47136778848): 145 checks across desktop Chrome and phone) |
 | Not applicable | 5: features described in the Prototype Documentation but not built in the prototype (TC-02-04 video limits, TC-03-03 pause, TC-05-05 live preview, TC-05-08 applicant list, TC-09-06 profile link in a thread). TC-10-01 passes without the guardian-approval counter |
-| Defects found by testing | 11 (BUG-13 to BUG-23). **All fixed and retested** |
+| Defects found by testing | 11 (BUG-13 to BUG-23): **10 product defects, all fixed and retested**, plus 1 documentation mismatch (BUG-20) corrected with an addendum; its screenshots are still to be retaken |
 | First run before fixes | 25 of 33 passed (75.8%) on the original live site |
 | Accessibility (axe, WCAG 2 AA) | 0 critical · 0 serious · 0 moderate on 4 pages, desktop and phone |
 | Performance | Largest Contentful Paint 0.13–0.15 s (target < 3 s) |
