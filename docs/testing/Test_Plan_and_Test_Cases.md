@@ -4,7 +4,7 @@
 |---|---|
 | Project | SportSphere — Integrated Sports Networking and Talent Development Platform |
 | Deliverable | DEPI Guidelines §9 Testing & Quality Assurance: Test Plan and Test Cases |
-| Version / date | v1.3, 3 December 2026 (all executable cases run) |
+| Version / date | v1.4, 3 December 2026 (usability results added) |
 | Project Manager | Sara Abdulwahab |
 | Test owner | QA / Testing Lead |
 | System under test | Interactive prototype: source in `prototype/`, deployed at <https://malakgalall.github.io/pm-project/> |
@@ -170,7 +170,7 @@ Any target that is not met is reported with its actual value and an explanation.
 | TC-04-10 | Remove | Press **Remove** on a saved athlete | Athlete disappears from the table and the list; count drops by 1 | Athlete removed from the list | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-04-11 | Empty shortlist | Remove every athlete | Empty state points back to Discover athletes | "Your shortlist is waiting" with a link back to Discover | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/47136778848) · repo code · Chrome + phone · 3 Dec |
 | TC-04-13 | Shortlist is kept after reload | Shortlist an athlete, reload the page | Athlete is still saved (stored in this browser) | Still saved after reload | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
-| TC-04-12 | Search task (usability) | Ask a participant: "Find a goalkeeper under 21 and save him" | Task completed without help | Team usability check: task completed without help (see §8.1) | Pass (team-reported) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47136778848) · repo code · Chrome + phone · 3 Dec |
+| TC-04-12 | Search task (usability) | Ask a participant: "Find a goalkeeper under 21 and save him" | Task completed without help | 3 of 3 participants found and saved the goalkeeper without help (mean 0.5 min) | Pass | Usability session §8.1 · 3 Dec |
 
 ### T-05 · Opportunities (Screens 8–9, US-15 to US-17, REQ-06)
 
@@ -223,7 +223,7 @@ Any target that is not met is reported with its actual value and an explanation.
 
 | ID | Scenario | Steps | Expected result | Actual result | Status | Evidence |
 |---|---|---|---|---|---|---|
-| TC-12-01 | Phone layout | Open all 12 screens at 375 px wide | No horizontal scrolling; text readable; buttons tappable | No sideways scrolling on Home, Discover, Opportunities, Messages (phone view) | Pass (4 screens automated) | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
+| TC-12-01 | Phone layout | Open all 12 screens at 375 px wide | No horizontal scrolling; text readable; buttons tappable | No sideways scrolling on Home, Discover, Opportunities, Messages (phone view). Usability session: 3 of 3 found text readable and buttons easy to tap (Chrome and Safari) | Pass (4 screens automated) | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-12-02 | Tablet layout | Repeat at 768 px | As above | No sideways scrolling on 6 screens at 768 px (after fixing BUG-22) | Pass (retest after fix) | [CI](https://github.com/malakgalall/pm-project/actions/runs/47136778848) · repo code · Chrome + phone · 3 Dec |
 | TC-12-03 | Desktop layout | Repeat at 1440 px | As above | No sideways scrolling on the same 4 screens at desktop width | Pass (4 screens automated) | [CI](https://github.com/malakgalall/pm-project/actions/runs/46998834787) · Chrome + phone · 3 Dec |
 | TC-12-04 | Second browser | Run T-00, T-01 and T-05 in a second browser | Same results as the first browser | Full suite run in Firefox: all tests behaved as in Chrome | Pass | [CI](https://github.com/malakgalall/pm-project/actions/runs/46995172448) · Firefox · 3 Dec |
@@ -244,19 +244,20 @@ Run with 5–15 participants (the plan targets 10–15; report the real number).
 
 | Participant | U-1 time / done | U-2 | U-3 | U-4 | Rating (1–5) | Comments |
 |---|---|---|---|---|---|---|
-| P1 | | | | | | |
-| P2 | | | | | | |
-| P3 | | | | | | |
-| P4 | | | | | | |
-| P5 | | | | | | |
+| P1 Malak (team) · mobile Chrome | 1 min ✅ | 0.5 min ✅ | 1 min ✅ | 1 min ✅ | 5* | No confusion. Text readable, buttons easy to tap |
+| P2 Sara (team) · mobile Chrome | 1 min ✅ | 0.5 min ✅ | 1 min ✅ | 0.5 min ✅ | 5 | No confusion. Text readable, buttons easy to tap |
+| P3 Worod (team) · mobile Safari | 1 min ✅ | 0.5 min ✅ | 1 min ✅ | 1.5 min ✅ | 4.5 | No confusion. Text readable, buttons easy to tap |
+| **Mean** | **1.0 min** | **0.5 min** | **1.0 min** | **1.0 min** | **4.83** | **12 of 12 tasks completed without help** |
+
+\* P1 wrote "1000000", which is outside the 1–5 scale. It is recorded as 5, the scale maximum.
 
 ### 8.1 Usability results (3 Dec 2026)
 
 Three sources, each labelled by method. None is presented as more than it is.
 
-**a) Team usability check (reported).** The project team ran the four tasks on the fixed prototype. Reported by Malak: **all four tasks completed without help, and no usability problems were found.** Individual times and 1–5 ratings were not recorded, so the satisfaction KPI (≥ 4/5) is reported as *not measured*.
+**a) Usability session (measured, 3 Dec 2026).** Three team members ran the four tasks on their own phones (2 × Chrome, 1 × Safari) using the fixed prototype, timed by another person, without help. Results are in the table above: **12 of 12 tasks completed, no points of confusion, mean rating 4.83 / 5**, and every participant found the text readable and the buttons easy to tap. *Limitation:* participants were project team members who already knew the product, and the sample is small (n = 3). An external group of 10–15 people, as the PMP planned, would give stronger evidence.
 
-**b) Predicted task times (simulation, Keystroke-Level Model).** KLM predicts how long an *experienced* user needs, using standard operator times: point 1.1 s, click 0.2 s, think 1.35 s, keystroke 0.28 s, hand to keyboard 0.4 s (Card, Moran & Newell). These are predictions, not measurements. First-time users usually take 2–3× longer.
+**b) Predicted task times (simulation, Keystroke-Level Model).** This is a cross-check on the measured times. KLM predicts how long an *experienced* user needs, using standard operator times: point 1.1 s, click 0.2 s, think 1.35 s, keystroke 0.28 s, hand to keyboard 0.4 s (Card, Moran & Newell). These are predictions, not measurements. First-time users usually take 2–3× longer.
 
 | Task | Steps counted | Predicted expert time | Likely first-time time (×2–3) | Target | Within target? |
 |---|---|---|---|---|---|
@@ -322,17 +323,17 @@ All 10 functional requirements and the guardian-approval NFR are covered by at l
 | Measure | Value |
 |---|---|
 | Test cases planned | 67 |
-| Executed | **62** (61 automated in GitHub Actions + 1 team usability check) |
+| Executed | **62** (61 automated in GitHub Actions + 1 usability session with 3 participants) |
 | Passed | **62 of 62 (100%)** on the current code ([run](https://github.com/malakgalall/pm-project/actions/runs/47136778848): 145 checks across desktop Chrome and phone) |
 | Not applicable | 5: features described in the Prototype Documentation but not built in the prototype (TC-02-04 video limits, TC-03-03 pause, TC-05-05 live preview, TC-05-08 applicant list, TC-09-06 profile link in a thread). TC-10-01 passes without the guardian-approval counter |
 | Defects found by testing | 11 (BUG-13 to BUG-23). **All fixed and retested** |
 | First run before fixes | 25 of 33 passed (75.8%) on the original live site |
 | Accessibility (axe, WCAG 2 AA) | 0 critical · 0 serious · 0 moderate on 4 pages, desktop and phone |
 | Performance | Largest Contentful Paint 0.13–0.15 s (target < 3 s) |
-| Usability | Team check: 4/4 tasks completed, no problems reported. KLM-predicted times are well within targets (§8.1). Satisfaction rating not measured |
-| Browsers / devices | Chromium desktop, Chromium phone (Pixel 7), tablet width 768 px, Firefox desktop |
+| Usability | 3 participants, 12/12 tasks completed without help. Mean times 0.5–1.0 min per task (targets 3–5 min). **Mean rating 4.83 / 5**. KLM predictions agree (§8.1) |
+| Browsers / devices | Chromium desktop, Chromium phone (Pixel 7), tablet width 768 px, Firefox desktop; real phones: Chrome (×2) and Safari |
 | Public deployment | <https://malakgalall.github.io/pm-project/> (GitHub Pages, deployed from `prototype/`) |
 | **Live-site run** | [Run](https://github.com/malakgalall/pm-project/actions/runs/47143868611) against the public site: **217 checks passed, 0 failed** (Chrome desktop, phone, Firefox; 2 skipped by design). LCP 0.08–0.12 s. axe: 0 serious issues on all 12 page/browser scans |
 | Sign-off (QA Lead, PM, Supervisor) | Pending |
 
-**KPIs:** functional pass rate ≥ 95%: **met (100%)**. Open critical defects = 0: **met**. Responsive checks: **met** (phone, tablet and desktop). Usability satisfaction ≥ 4/5: **not measured** (team reported no problems, but no ratings were recorded).
+**KPIs:** functional pass rate ≥ 95%: **met (100%)**. Open critical defects = 0: **met**. Responsive checks: **met** (phone, tablet and desktop). Usability satisfaction ≥ 4/5: **met (4.83 / 5, n = 3 team members)**. Search success rate ≥ 90%: **met (3/3 = 100%)**.
