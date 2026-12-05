@@ -307,6 +307,7 @@ The repository contains the supporting documentation produced for the project.
 | [User Manual](./docs/User_Manual.md) | Step-by-step guide for athletes, talent seekers, clubs and admins |
 | [Technical Documentation](./docs/Technical_Documentation.md) | Architecture, database schema and API documentation |
 | [Change Requests](./docs/decisions/Change_Requests.md) | Change log and deliverable map |
+| [Competitor Analysis](./docs/research/Competitor_Analysis.md) | Hudl, Teamworks and LinkedIn compared with SportSphere (WBS 2.1) |
 
 These documents provide additional context beyond the overview presented in this README.
 
